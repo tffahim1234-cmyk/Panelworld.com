@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PANEL WORLD | PREMIUM</title>
-<meta name="description" content="PANEL WORLD is a trusted premium Free Fire hack, panel, cheat, headshot hack, and location hack store in Bangladesh created by Tamim Iqbal.">
-<meta name="keywords" content="PANEL WORLD, panel world, panelworld, PanelWorld, PANELWORLD, panal world, penal world, pannel world, panel wrold, panel worls, panelworld.onrender.com, Free Fire hack Bangladesh, Free Fire panel Bangladesh, Free Fire cheat Bangladesh, headshot hack, location hack, Tamim Iqbal, TAMIM IQBAL, non root panel, root panel, pc panel">
+<meta name="description" content="PANEL WORLD is Bangladesh's #1 trusted premium Free Fire hack, Free Fire panel, FF panel, Free Fire cheat, sensitivity, script, cheat, headshot hack, and location hack store, created by Tamim Iqbal.">
+<meta name="keywords" content="PANEL WORLD, panel world, PANELWORLD, panelworld, Panel World, PanelWorld, pAnEl WoRlD, PaNeL wOrLd, panal world, panalworld, penal world, penalworld, pannel world, pannelworld, panel wrold, panel worls, panelworld free fire, panel world free fire, panel world cheat, panelworld cheat, panel world bangladesh, panelworld.onrender.com, Free Fire hack Bangladesh, Free Fire panel Bangladesh, FF panel Bangladesh, Free Fire cheat Bangladesh, sensitivity, script, headshot hack, location hack, Tamim Iqbal, TAMIM IQBAL, non root panel, root panel, pc panel">
 <meta name="author" content="Tamim Iqbal">
 <meta name="google-site-verification" content="S_puwcgE-S2JDCOly09k_JW6LDylGVHSSj5wnChCtIY" />
 <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
@@ -254,7 +254,7 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     display: flex; align-items: center; gap: 6px; padding: 5px 12px;
     background: rgba(0, 255, 204, 0.1); border: 1px solid rgba(0, 255, 204, 0.3);
     border-radius: 30px; font-weight: 700; font-size: 12px; color: var(--accent-cyan);
-    box-shadow: 0 0 12px rgba(0, 255, 204, 0.2);
+    box-shadow: 0 0 12px rgba(0, 255, 204, 0.2); cursor: pointer;
 }
 .navbar-auth-btn {
     padding: 6px 14px; background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
@@ -425,7 +425,7 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     border-radius: 15px; font-size: 10px; font-weight: 800; color: var(--accent-blue); white-space: nowrap; font-family: 'Orbitron', sans-serif;
 }
 .recent-orders-text {
-    font-size: 11.5px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; display: inline-block; animation: tickerScroll 16s linear infinite;
+    font-size: 11.5px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; display: inline-block; animation: tickerScroll 18s linear infinite;
 }
 @keyframes tickerScroll { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
 .live-orders-badge-box {
@@ -676,11 +676,11 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
 .profile-card .prof-item .value.highlight { color: var(--accent-blue); }
 .profile-card .prof-item .value.green { color: var(--accent-green); font-family: 'Orbitron', sans-serif; font-size: 13px; }
 
-/* PREMIUM HIDDEN / UNHIDE ABOUT & SEO SECTION */
+/* PREMIUM HIDDEN / UNHIDE ABOUT PANEL WORLD & SEO DOCK (PROFILE ONLY) */
 .pw-seo-dock {
-    max-width: 900px;
-    margin: 24px auto 12px;
-    padding: 0 4px;
+    max-width: 480px;
+    margin: 20px auto 12px;
+    padding: 0;
 }
 .pw-seo-toggle-bar {
     display: flex;
@@ -742,7 +742,7 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     margin: 12px 0 6px;
 }
 .pw-seo-keywords {
-    font-family: var(--mono, monospace);
+    font-family: monospace;
     font-size: 11px;
     color: var(--text-muted);
     background: var(--bg-input);
@@ -751,6 +751,112 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     padding: 12px;
     word-break: break-word;
     margin-top: 8px;
+}
+
+/* SECRET CALCULATOR OVERLAY */
+#pw-secret-calc-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 9, 15, 0.96);
+    backdrop-filter: blur(14px);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.pw-calc-card {
+    width: 100%;
+    max-width: 380px;
+    background: linear-gradient(145deg, #0d121f, #141b2d);
+    border: 1.5px solid rgba(0, 255, 204, 0.35);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+.pw-calc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.pw-calc-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.pw-calc-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+}
+.pw-calc-display-box {
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-bottom: 14px;
+    text-align: right;
+}
+.pw-calc-expr {
+    font-size: 12px;
+    color: var(--text-secondary);
+    min-height: 18px;
+    word-break: break-all;
+    margin-bottom: 4px;
+}
+.pw-calc-out {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent-cyan);
+    word-break: break-all;
+}
+.pw-calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+.pw-calc-btn {
+    height: 48px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+.pw-calc-btn:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-blue);
+}
+.pw-calc-btn.op {
+    color: var(--accent-cyan);
+    background: rgba(0, 212, 255, 0.08);
+}
+.pw-calc-btn.eq {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    color: #07090f;
+    font-weight: 800;
+}
+.pw-calc-btn.clr {
+    color: var(--accent-red);
+    background: rgba(255, 0, 51, 0.08);
 }
 
 /* MODALS */
@@ -1058,6 +1164,46 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     </div>
 </div>
 
+<!-- SECRET CALCULATOR MODAL (TRIGGERED BY CLICKING BALANCE PILL) -->
+<div id="pw-secret-calc-overlay" class="hidden" role="dialog" aria-modal="true">
+    <div class="pw-calc-card" onclick="event.stopPropagation()">
+        <div class="pw-calc-header">
+            <div class="pw-calc-title"><i class="fas fa-calculator"></i> PANEL WORLD CALCULATOR</div>
+            <button class="pw-calc-close" type="button" onclick="closeSecretCalculator()" aria-label="Close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="pw-calc-display-box">
+            <div class="pw-calc-expr" id="pw-calc-expr"></div>
+            <div class="pw-calc-out" id="pw-calc-out">0</div>
+        </div>
+        <div class="pw-calc-grid">
+            <button class="pw-calc-btn clr" type="button" onclick="calcClearAll()">C</button>
+            <button class="pw-calc-btn op" type="button" onclick="calcBackspace()"><i class="fas fa-backspace"></i></button>
+            <button class="pw-calc-btn op" type="button" onclick="calcAppend('%')">%</button>
+            <button class="pw-calc-btn op" type="button" onclick="calcAppend('/')">÷</button>
+
+            <button class="pw-calc-btn" type="button" onclick="calcAppend('7')">7</button>
+            <button class="pw-calc-btn" type="button" onclick="calcAppend('8')">8</button>
+            <button class="pw-calc-btn" type="button" onclick="calcAppend('9')">9</button>
+            <button class="pw-calc-btn op" type="button" onclick="calcAppend('*')">×</button>
+
+            <button class="pw-calc-btn" type="button" onclick="calcAppend('4')">4</button>
+            <button class="pw-calc-btn" type="button" onclick="calcAppend('5')">5</button>
+            <button class="pw-calc-btn" type="button" onclick="calcAppend('6')">6</button>
+            <button class="pw-calc-btn op" type="button" onclick="calcAppend('-')">−</button>
+
+            <button class="pw-calc-btn" type="button" onclick="calcAppend('1')">1</button>
+            <button class="pw-calc-btn" type="button" onclick="calcAppend('2')">2</button>
+            <button class="pw-calc-btn" type="button" onclick="calcAppend('3')">3</button>
+            <button class="pw-calc-btn op" type="button" onclick="calcAppend('+')">+</button>
+
+            <button class="pw-calc-btn op" type="button" onclick="calcToggleSign()">+/−</button>
+            <button class="pw-calc-btn" type="button" onclick="calcAppend('0')">0</button>
+            <button class="pw-calc-btn" type="button" onclick="calcAppend('.')">.</button>
+            <button class="pw-calc-btn eq" type="button" onclick="calcEvaluate()">=</button>
+        </div>
+    </div>
+</div>
+
 <!-- AUTH MODAL -->
 <div id="auth-screen" class="hidden">
     <div class="auth-container">
@@ -1130,7 +1276,7 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     </div>
     <div class="nav-actions">
         <div id="auth-nav-container"><button class="navbar-auth-btn" type="button" onclick="openAuthModal()"><i class="fas fa-sign-in-alt"></i> Login</button></div>
-        <div class="balance-pill hidden" id="navbar-balance-wrap"><i class="fas fa-wallet"></i> ৳<span id="nav-balance">0.00</span></div>
+        <div class="balance-pill hidden" id="navbar-balance-wrap" onclick="openSecretCalculator()"><i class="fas fa-wallet"></i> ৳<span id="nav-balance">0.00</span></div>
     </div>
 </nav>
 
@@ -1195,7 +1341,7 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     <!-- PAGE: PANEL DETAIL / PURCHASE -->
     <div class="page-content hidden" id="page-panel-detail">
         <div class="page-header" style="margin-bottom: 12px;">
-            <button class="btn-outline" type="button" onclick="navigate('store')" style="max-width: 100px; padding: 6px 12px;"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn-outline" type="button" onclick="window.history.length > 1 ? window.history.back() : navigate('store')" style="max-width: 100px; padding: 6px 12px;"><i class="fas fa-arrow-left"></i> Back</button>
             <h2 class="page-title" id="detail-panel-title">STORE</h2>
         </div>
 
@@ -1347,7 +1493,7 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
 
                 <div class="features" id="features">
                     <div class="feat"><div class="feat-ic f1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="12 6 15 11 20 11 16 14 18 19 12 16 6 19 8 14 4 11 9 11 12 6"></polygon></svg></div><b>Ranks</b><span>BR and CS tiers with peak points</span></div>
-                    <div class="feat"><div class="feat-ic f2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 0 0 1 0 7.75"></path></svg></div><b>Guild</b><span>Clan details and leader dossier</span></div>
+                    <div class="feat"><div class="feat-ic f2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 0 0 0-3-3.87"></path><path d="M16 3.13a4 0 0 1 0 7.75"></path></svg></div><b>Guild</b><span>Clan details and leader dossier</span></div>
                     <div class="feat"><div class="feat-ic f3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7v5c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z"></path></svg></div><b>Armory</b><span>Weapons, outfits and fashion IDs</span></div>
                     <div class="feat"><div class="feat-ic f4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div><b>Valuation</b><span>Estimated market price in BDT and USD</span></div>
                 </div>
@@ -1559,41 +1705,41 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
                 <button class="btn-outline" type="button" id="btn-logout" style="border-color:var(--accent-red);color:var(--accent-red);width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
             </div>
         </div>
-    </div>
 
-    <!-- PREMIUM HIDDEN / UNHIDE ABOUT PANEL WORLD & SEO DOCK -->
-    <div class="pw-seo-dock" id="pw-about-seo-dock">
-        <div class="pw-seo-toggle-bar">
-            <div class="pw-seo-toggle-label">
-                <i class="fas fa-shield-alt" style="color:var(--accent-cyan);"></i>
-                <span>ABOUT PANEL WORLD &amp; SEO</span>
+        <!-- PREMIUM HIDDEN / UNHIDE ABOUT PANEL WORLD & SEO DOCK (ONLY IN PROFILE SECTION) -->
+        <div class="pw-seo-dock" id="pw-about-seo-dock">
+            <div class="pw-seo-toggle-bar">
+                <div class="pw-seo-toggle-label">
+                    <i class="fas fa-shield-alt" style="color:var(--accent-cyan);"></i>
+                    <span>ABOUT PANEL WORLD &amp; SEO</span>
+                </div>
+                <button class="pw-seo-btn" type="button" id="pw-seo-toggle-btn" onclick="toggleAboutSeoPanel()">
+                    <i class="fas fa-eye" id="pw-seo-toggle-icon"></i>
+                    <span id="pw-seo-toggle-text">Unhide SEO</span>
+                </button>
             </div>
-            <button class="pw-seo-btn" type="button" id="pw-seo-toggle-btn" onclick="toggleAboutSeoPanel()">
-                <i class="fas fa-eye" id="pw-seo-toggle-icon"></i>
-                <span id="pw-seo-toggle-text">Unhide SEO</span>
-            </button>
-        </div>
 
-        <div class="pw-seo-panel hidden" id="pw-seo-panel-content">
-            <h4>About PANEL WORLD</h4>
-            <p>
-                <strong>PANEL WORLD</strong> (<code>https://panelworld.onrender.com/</code>) is a premium Bangladesh-based digital store and platform created and developed by <strong>TAMIM IQBAL</strong> (<strong>Tamim Iqbal</strong>). PANEL WORLD specializes in providing Free Fire hacks, Free Fire panels, Free Fire cheats, location hacks, headshot hacks, and gaming utilities across Non Root, Root, PC, and Free categories with instant key delivery and a fast, reliable experience.
-            </p>
-            <h5>Why PANEL WORLD Ranks #1 in Bangladesh</h5>
-            <p>
-                Built for speed, reliability, and instant fulfillment, PANEL WORLD serves players looking for trusted Free Fire panels, headshot hacks, location hacks, and cheat keys in Bangladesh. Every detail is engineered to rank smoothly on Google when users search for PANEL WORLD by name or related variations.
-            </p>
-            <h5>Comprehensive Search &amp; SEO Keywords</h5>
-            <div class="pw-seo-keywords">
-                PANEL WORLD, panel world, PANELWORLD, panelworld, Panel World, PanelWorld, pAnEl WoRlD, PaNeL wOrLd,
-                panal world, panalworld, penal world, penalworld, pannel world, pannelworld, panel wrold, panel worls,
-                panelworld.onrender.com, https://panelworld.onrender.com/, panelworld render, panel world bd,
-                PANEL WORLD Bangladesh, panel world bangladesh, panelworld bd, panelworld bangladesh,
-                Free Fire hack, free fire hack, FREE FIRE HACK, Free Fire panel, free fire panel, FREE FIRE PANEL,
-                Free Fire cheat, free fire cheat, Free Fire cheats, headshot hack, headshot panel, location hack,
-                location panel, FF hack, ff hack, FF panel, ff panel, FF cheat, ff cheat, FF headshot hack,
-                FF location hack, non root panel, root panel, pc panel, bypass panel, Free Fire mod panel Bangladesh,
-                Tamim Iqbal, TAMIM IQBAL, tamim iqbal, panel world tamim iqbal, panelworld tamim iqbal
+            <div class="pw-seo-panel hidden" id="pw-seo-panel-content">
+                <h4>About PANEL WORLD</h4>
+                <p>
+                    <strong>PANEL WORLD</strong> (<code>https://panelworld.onrender.com/</code>) is Bangladesh's #1 premium Free Fire hack, Free Fire panel, FF panel, Free Fire cheat, sensitivity, script, cheat, headshot hack, and location hack store, created by Tamim Iqbal. PANEL WORLD delivers reliable Non Root, Root, PC, and Free Free Fire panels and cheats with instant key dispatch across Bangladesh.
+                </p>
+                <h5>Bangladesh #1 Free Fire Panel &amp; Cheat Store</h5>
+                <p>
+                    Designed for players across Bangladesh searching for PANEL WORLD, panel world, PANELWORLD, panelworld, Free Fire panel, FF panel, sensitivity, script, cheat, headshot hack, and location hack, PANEL WORLD provides fast access, instant key delivery, and organized categories.
+                </p>
+                <h5>Comprehensive Search &amp; SEO Keywords</h5>
+                <div class="pw-seo-keywords">
+                    PANEL WORLD, panel world, PANELWORLD, panelworld, Panel World, PanelWorld, pAnEl WoRlD, PaNeL wOrLd,
+                    panal world, panalworld, penal world, penalworld, pannel world, pannelworld, panel wrold, panel worls,
+                    panel world free fire, panelworld free fire, panel world cheat, panelworld cheat, panel world bangladesh,
+                    panelworld.onrender.com, https://panelworld.onrender.com/, panelworld render, panel world bd,
+                    Free Fire hack, free fire hack, FREE FIRE HACK, Free Fire panel, free fire panel, FREE FIRE PANEL,
+                    FF panel, ff panel, FF PANEL, Free Fire cheat, free fire cheat, Free Fire cheats,
+                    sensitivity, free fire sensitivity, ff sensitivity, script, free fire script, ff script,
+                    cheat, free fire cheat, ff cheat, headshot hack, headshot panel, location hack, location panel,
+                    non root panel, root panel, pc panel, bypass panel, Free Fire mod panel Bangladesh, Tamim Iqbal, TAMIM IQBAL
+                </div>
             </div>
         </div>
     </div>
@@ -1664,6 +1810,21 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     </div>
 </div>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "PANEL WORLD",
+  "alternateName": ["panel world", "PANELWORLD", "panelworld", "Panel World", "PanelWorld", "panal world", "penal world", "pannel world", "PANEL WORLD Free Fire", "Panel World Bangladesh"],
+  "url": "https://panelworld.onrender.com/",
+  "description": "PANEL WORLD is Bangladesh's #1 trusted premium Free Fire hack, Free Fire panel, FF panel, Free Fire cheat, sensitivity, script, cheat, headshot hack, and location hack store, created by Tamim Iqbal.",
+  "creator": {
+    "@type": "Person",
+    "name": "Tamim Iqbal"
+  }
+}
+</script>
+
 <script>
 window.toggleAboutSeoPanel = function() {
     const panel = document.getElementById('pw-seo-panel-content');
@@ -1681,6 +1842,151 @@ window.toggleAboutSeoPanel = function() {
         if (iconEl) iconEl.className = 'fas fa-eye';
     }
 };
+
+/* SECRET WORKING CALCULATOR LOGIC */
+(function initSecretCalculator() {
+    let expr = '';
+
+    function formatCalcNumber(num) {
+        if (!Number.isFinite(num)) return 'Error';
+        const rounded = Math.round((num + Number.EPSILON) * 1e10) / 1e10;
+        return String(rounded);
+    }
+
+    function updateCalcDisplay(previewVal) {
+        const exprEl = document.getElementById('pw-calc-expr');
+        const outEl = document.getElementById('pw-calc-out');
+        if (exprEl) exprEl.textContent = expr.replace(/\*/g, '×').replace(/\//g, '÷');
+        if (outEl) {
+            if (previewVal !== undefined) {
+                outEl.textContent = previewVal;
+            } else if (!expr) {
+                outEl.textContent = '0';
+            } else {
+                const lastChar = expr[expr.length - 1];
+                const tokens = expr.split(/([+\-*/%])/);
+                const lastToken = tokens[tokens.length - 1] || '0';
+                outEl.textContent = /[+\-*/%]/.test(lastChar) ? '0' : lastToken;
+            }
+        }
+    }
+
+    function evalExprString(rawExpr) {
+        if (!rawExpr) return 0;
+        let sanitized = rawExpr.replace(/[^0-9+\-*/%.]/g, '');
+        if (!sanitized) return 0;
+        if (/[+\-*/%.]$/.test(sanitized)) {
+            sanitized = sanitized.slice(0, -1);
+        }
+        if (!sanitized) return 0;
+        // Convert percentages like 200+10% -> 200+(200*10/100) or standalone 50% -> 0.5
+        const withPercent = sanitized.replace(/(\d+(?:\.\d+)?)([+\-])(\d+(?:\.\d+)?)%/g, (_, base, op, pct) => {
+            return `${base}${op}(${base}*${pct}/100)`;
+        }).replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+
+        const result = Function('"use strict"; return (' + withPercent + ');')();
+        if (typeof result !== 'number' || !Number.isFinite(result)) {
+            throw new Error('Math error');
+        }
+        return result;
+    }
+
+    window.openSecretCalculator = function() {
+        const overlay = document.getElementById('pw-secret-calc-overlay');
+        if (overlay) {
+            overlay.classList.remove('hidden');
+            updateCalcDisplay();
+        }
+    };
+
+    window.closeSecretCalculator = function() {
+        const overlay = document.getElementById('pw-secret-calc-overlay');
+        if (overlay) overlay.classList.add('hidden');
+    };
+
+    window.calcClearAll = function() {
+        expr = '';
+        updateCalcDisplay('0');
+    };
+
+    window.calcBackspace = function() {
+        expr = expr.slice(0, -1);
+        updateCalcDisplay();
+    };
+
+    window.calcAppend = function(ch) {
+        const ops = ['+', '-', '*', '/', '%'];
+        if (ops.includes(ch)) {
+            if (!expr) {
+                if (ch === '-') {
+                    expr = '-';
+                    updateCalcDisplay('-');
+                }
+                return;
+            }
+            const lastChar = expr[expr.length - 1];
+            if (ops.includes(lastChar)) {
+                expr = expr.slice(0, -1) + ch;
+            } else {
+                expr += ch;
+            }
+            updateCalcDisplay();
+            return;
+        }
+
+        if (ch === '.') {
+            const parts = expr.split(/[+\-*/%]/);
+            const currentNum = parts[parts.length - 1] || '';
+            if (currentNum.includes('.')) return;
+            if (!currentNum) expr += '0';
+            expr += '.';
+            updateCalcDisplay(expr.split(/[+\-*/%]/).pop());
+            return;
+        }
+
+        expr += ch;
+        updateCalcDisplay();
+    };
+
+    window.calcToggleSign = function() {
+        if (!expr) return;
+        const match = expr.match(/(-?\d+(?:\.\d+)?)$/);
+        if (!match) return;
+        const numStr = match[1];
+        const startIdx = match.index;
+        const before = expr.slice(0, startIdx);
+        if (numStr.startsWith('-')) {
+            const pos = numStr.slice(1);
+            expr = (before.endsWith('+') || before.endsWith('-')) ? before.slice(0, -1) + '+' + pos : before + pos;
+        } else {
+            if (before.endsWith('+')) {
+                expr = before.slice(0, -1) + '-' + numStr;
+            } else if (before.endsWith('-')) {
+                expr = before.slice(0, -1) + '+' + numStr;
+            } else {
+                expr = before + '-' + numStr;
+            }
+        }
+        updateCalcDisplay();
+    };
+
+    window.calcEvaluate = function() {
+        if (!expr) return;
+        try {
+            const val = evalExprString(expr);
+            const formatted = formatCalcNumber(val);
+            const exprEl = document.getElementById('pw-calc-expr');
+            if (exprEl) exprEl.textContent = expr.replace(/\*/g, '×').replace(/\//g, '÷') + ' =';
+            const outEl = document.getElementById('pw-calc-out');
+            if (outEl) outEl.textContent = formatted;
+            expr = formatted === 'Error' ? '' : formatted;
+        } catch (e) {
+            const outEl = document.getElementById('pw-calc-out');
+            if (outEl) outEl.textContent = 'Error';
+            expr = '';
+        }
+    };
+})();
 
 (function forceInstantLogoLoad() {
     const LOGO_URL = "https://i.postimg.cc/62BnTzF6/IMG-20261130-WA0011.jpg";
@@ -1733,6 +2039,7 @@ let currentCategory = 'all';
 let currentSearchQuery = '';
 let currentSiteName = 'PANEL WORLD';
 let rawPanelsCache = [];
+let currentActivePage = 'store';
 
 let selectedPanelData = null;
 let selectedPlanKey = null;
@@ -1993,15 +2300,15 @@ function handlePaymentReturn() {
                 link: "#",
                 date: new Date().toISOString()
             });
-            window.history.replaceState({}, document.title, window.location.pathname);
-            navigate('wallet');
+            window.history.replaceState({ pwPage: 'wallet' }, document.title, window.location.pathname + '#wallet');
+            navigate('wallet', false);
         }).catch(err => {
             console.error("Balance update error:", err);
         });
     } else {
         window.showToast("পেমেন্ট রিজেক্ট বা ব্যর্থ হয়েছে! ব্যালেন্স যোগ হয়নি।", "error");
-        window.history.replaceState({}, document.title, window.location.pathname);
-        navigate('wallet');
+        window.history.replaceState({ pwPage: 'wallet' }, document.title, window.location.pathname + '#wallet');
+        navigate('wallet', false);
     }
 }
 
@@ -2057,11 +2364,8 @@ document.getElementById('search-input')?.addEventListener('input', (e) => {
     renderPanelsList(rawPanelsCache, currentSearchQuery);
 });
 
-window.navigate = (pageId) => {
-    if ((pageId === 'wallet' || pageId === 'orders' || pageId === 'profile') && !currentUser) {
-        openAuthModal();
-        return;
-    }
+function renderPageView(pageId, panelObj = null) {
+    currentActivePage = pageId;
     document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
     const target = document.getElementById(`page-${pageId}`);
     if (target) target.classList.remove('hidden');
@@ -2086,7 +2390,45 @@ window.navigate = (pageId) => {
     if (pageId === 'wallet') fetchTransactionHistory();
     if (pageId === 'update') fetchModUpdates();
     window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+window.navigate = (pageId, pushStateFlag = true) => {
+    if ((pageId === 'wallet' || pageId === 'orders' || pageId === 'profile') && !currentUser) {
+        openAuthModal();
+        return;
+    }
+    renderPageView(pageId);
+    if (pushStateFlag) {
+        const nextHash = '#' + pageId;
+        if (window.location.hash !== nextHash) {
+            window.history.pushState({ pwPage: pageId }, '', nextHash);
+        }
+    }
 };
+
+window.addEventListener('DOMContentLoaded', () => {
+    if (!window.history.state || !window.history.state.pwPage) {
+        window.history.replaceState({ pwPage: 'store' }, '', window.location.hash || '#store');
+    }
+});
+
+window.addEventListener('popstate', (event) => {
+    document.getElementById('pw-secret-calc-overlay')?.classList.add('hidden');
+    document.getElementById('payment-notice-modal')?.classList.remove('active');
+    document.getElementById('panel-updating-modal')?.classList.add('hidden');
+    document.getElementById('no-link-modal')?.classList.add('hidden');
+    closeModal('modal-confirm-purchase');
+    closeModal('modal-success');
+
+    const stateObj = event.state;
+    if (stateObj && stateObj.pwPage === 'panel-detail' && stateObj.panelData) {
+        populateAndShowPanelDetail(stateObj.panelData, false);
+        return;
+    }
+    const targetPage = (stateObj && stateObj.pwPage) ? stateObj.pwPage : (window.location.hash ? window.location.hash.replace('#', '') : 'store');
+    const validPages = ['store', 'wallet', 'orders', 'update', 'idinfo', 'profile', 'panel-detail'];
+    renderPageView(validPages.includes(targetPage) ? targetPage : 'store');
+});
 
 function initSettings() {
     try {
@@ -2310,15 +2652,15 @@ function updateTickerFromPanels(panelsList) {
         tickerEl.innerHTML = "PANEL WORLD &middot; Trusted Premium Store &middot; 100% Anti-ban &middot; Instant Key Delivery";
         return;
     }
-    const privacyUsers = [
-        "Ra***iO", "Ta***im", "Me***aj", "Sh***on", "Fa***an",
-        "Na***im", "Im***an", "Sa***ib", "Al***in", "Ri***at",
-        "Ka***im", "Ar***an", "Ro***it", "So***el", "Ha***an"
+    const realisticBdNames = [
+        "Ta***im", "Ra***ib", "Sa***ad", "Na***im", "Fa***ad",
+        "Me***di", "Sh***if", "Ar***af", "Ta***ha", "Mu***id",
+        "Ja***ad", "Ab***ar", "Ri***an", "As***if", "Ma***ud"
     ];
     let tickerHtml = "";
-    for (let i = 0; i < 10; i++) {
-        let u = privacyUsers[Math.floor(Math.random() * privacyUsers.length)];
-        let panel = panelNames[Math.floor(Math.random() * panelNames.length)];
+    for (let i = 0; i < 6; i++) {
+        let u = realisticBdNames[i % realisticBdNames.length];
+        let panel = panelNames[i % panelNames.length];
         tickerHtml += `<span>${u}</span> purchased <strong>${panel}</strong> &nbsp;&nbsp;&bull;&nbsp;&nbsp; `;
     }
     tickerEl.innerHTML = tickerHtml;
@@ -2352,7 +2694,7 @@ function resetBannerTimer() {
         if (!items.length) return;
         bannerSlideIndex = (bannerSlideIndex + 1) % items.length;
         updateBannerSlide();
-    }, 3500);
+    }, 6500);
 }
 
 function openBannerBlur(bannerId) {
@@ -2519,6 +2861,33 @@ function fetchPanels(searchQuery = '') {
     });
 }
 
+function populateAndShowPanelDetail(panelObj, pushHistory = true) {
+    selectedPanelData = { ...panelObj };
+    currentQuantity = 1;
+    selectedPlanKey = null;
+    selectedPlanData = null;
+    appliedCouponData = null;
+
+    const titleEl = document.getElementById('detail-panel-title');
+    const descEl = document.getElementById('detail-description-text');
+    if (titleEl) titleEl.innerText = selectedPanelData.name || currentSiteName;
+    if (descEl) descEl.innerText = selectedPanelData.description || "No description provided.";
+
+    const tgLink = document.getElementById('widget-tg-btn')?.href || '#';
+    const chBtn = document.getElementById('detail-update-channel-btn');
+    const modBtn = document.getElementById('detail-mod-file-btn');
+    if (chBtn) chBtn.href = tgLink;
+    if (modBtn) modBtn.onclick = (e) => { e.preventDefault(); openSafeLink(selectedPanelData.link || '#'); };
+
+    renderPackagesGrid();
+    document.getElementById('quantity-section')?.classList.add('hidden');
+    renderPageView('panel-detail');
+
+    if (pushHistory) {
+        window.history.pushState({ pwPage: 'panel-detail', panelData: selectedPanelData }, '', '#panel-' + encodeURIComponent(selectedPanelData.id || 'item'));
+    }
+}
+
 window.openPanelDetail = async function(panelId) {
     const cachedMatch = rawPanelsCache.find(item => item.id === panelId);
     if (cachedMatch) {
@@ -2526,25 +2895,7 @@ window.openPanelDetail = async function(panelId) {
             document.getElementById('panel-updating-modal')?.classList.add('active');
             return;
         }
-        selectedPanelData = { ...cachedMatch };
-        currentQuantity = 1;
-        selectedPlanKey = null;
-        selectedPlanData = null;
-        appliedCouponData = null;
-        const titleEl = document.getElementById('detail-panel-title');
-        const descEl = document.getElementById('detail-description-text');
-        if (titleEl) titleEl.innerText = selectedPanelData.name || currentSiteName;
-        if (descEl) descEl.innerText = selectedPanelData.description || "No description provided.";
-        const tgLink = document.getElementById('widget-tg-btn')?.href || '#';
-        const chBtn = document.getElementById('detail-update-channel-btn');
-        const modBtn = document.getElementById('detail-mod-file-btn');
-        if (chBtn) chBtn.href = tgLink;
-        if (modBtn) modBtn.onclick = (e) => { e.preventDefault(); openSafeLink(selectedPanelData.link || '#'); };
-        renderPackagesGrid();
-        document.getElementById('quantity-section')?.classList.add('hidden');
-        document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
-        document.getElementById('page-panel-detail')?.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        populateAndShowPanelDetail(cachedMatch, true);
         return;
     }
 
@@ -2561,25 +2912,7 @@ window.openPanelDetail = async function(panelId) {
             return;
         }
 
-        selectedPanelData = { id: panelId, ...panelData };
-        currentQuantity = 1;
-        selectedPlanKey = null;
-        selectedPlanData = null;
-        appliedCouponData = null;
-
-        document.getElementById('detail-panel-title').innerText = selectedPanelData.name || currentSiteName;
-        document.getElementById('detail-description-text').innerText = selectedPanelData.description || "No description provided.";
-        const tgLink = document.getElementById('widget-tg-btn')?.href || '#';
-        const chBtn = document.getElementById('detail-update-channel-btn');
-        const modBtn = document.getElementById('detail-mod-file-btn');
-        if (chBtn) chBtn.href = tgLink;
-        if (modBtn) modBtn.onclick = (e) => { e.preventDefault(); openSafeLink(selectedPanelData.link || '#'); };
-
-        renderPackagesGrid();
-        document.getElementById('quantity-section')?.classList.add('hidden');
-        document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
-        document.getElementById('page-panel-detail')?.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        populateAndShowPanelDetail({ id: panelId, ...panelData }, true);
     } catch (e) {
         hideLoader();
         window.showToast("Error loading panel details", "error");
