@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PANEL WORLD | PREMIUM</title>
 <meta name="description" content="PANEL WORLD is Bangladesh's #1 trusted premium Free Fire hack, Free Fire panel, FF panel, Free Fire cheat, sensitivity, script, cheat, headshot hack, and location hack store, created by Tamim Iqbal.">
-<meta name="keywords" content="PANEL WORLD, panel world, PANELWORLD, panelworld, Panel World, PanelWorld, pAnEl WoRlD, PaNeL wOrLd, panal world, panalworld, penal world, penalworld, pannel world, pannelworld, panel wrold, panel worls, panelworld free fire, panel world free fire, panel world cheat, panelworld cheat, panel world bangladesh, panelworld.onrender.com, Free Fire hack Bangladesh, Free Fire panel Bangladesh, FF panel Bangladesh, Free Fire cheat Bangladesh, sensitivity, script, headshot hack, location hack, Tamim Iqbal, TAMIM IQBAL, non root panel, root panel, pc panel">
+<meta name="keywords" content="PANEL WORLD, panel world, PANELWORLD, panelworld, Panel World, PanelWorld, pAnEl WoRlD, PaNeL wOrLd, panal world, panalworld, penal world, penalworld, pannel world, pannelworld, panel wrold, panel worls, panelworld free fire, panel world free fire, panel world cheat, panelworld cheat, panel world bangladesh, panelworld.onrender.com, Free Fire hack Bangladesh, Free Fire panel Bangladesh, FF panel Bangladesh, Free Fire cheat Bangladesh, sensitivity, script, cheat, headshot hack, location hack, Tamim Iqbal, TAMIM IQBAL, non root panel, root panel, pc panel">
 <meta name="author" content="Tamim Iqbal">
 <meta name="google-site-verification" content="S_puwcgE-S2JDCOly09k_JW6LDylGVHSSj5wnChCtIY" />
 <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
@@ -283,7 +283,7 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     background: var(--accent-cyan); border-radius: 50%; box-shadow: 0 0 10px var(--accent-cyan);
 }
 
-/* FLOATING HELP DESK WIDGET */
+/* FLOATING HELP DESK WIDGET + NEW FEATURE CALLOUT */
 .floating-help-container {
     position: fixed;
     bottom: 85px;
@@ -299,6 +299,32 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+}
+.pw-new-feature-badge {
+    position: fixed;
+    bottom: 146px;
+    right: 16px;
+    z-index: 9998;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    color: #07090f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.45);
+    animation: pwNewArrowBounce 1.4s ease-in-out infinite;
+    pointer-events: none;
+}
+.pw-new-feature-badge.hidden {
+    display: none !important;
+}
+@keyframes pwNewArrowBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
 }
 .help-menu-items {
     display: flex;
@@ -335,6 +361,15 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     border-color: var(--accent-cyan);
     background: var(--bg-card-hover);
 }
+.help-item-btn.ai-support-btn {
+    border-color: rgba(0, 212, 255, 0.45);
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.16), rgba(0, 255, 204, 0.1));
+    animation: pwAiSubtlePulse 2.4s ease-in-out infinite;
+}
+@keyframes pwAiSubtlePulse {
+    0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(0, 255, 204, 0.25); }
+    50% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 16px rgba(0, 255, 204, 0.35); }
+}
 .help-item-btn i { font-size: 16px; }
 .help-main-btn {
     width: 52px;
@@ -353,6 +388,255 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     position: relative;
 }
 .help-main-btn:hover { transform: scale(1.06); filter: brightness(1.08); }
+
+/* PANEL WORLD AI SHEET (CLEAN PREMIUM FLAT DESIGN, PARTIAL TOP GAP, DISMISSIBLE) */
+#pw-ai-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: rgba(7, 9, 15, 0.65);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+#pw-ai-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+#pw-ai-top-dismiss {
+    flex: 0 0 54px;
+    width: 100%;
+    cursor: pointer;
+}
+#pw-ai-sheet {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#pw-ai-backdrop.active #pw-ai-sheet {
+    transform: translateY(0);
+}
+.pw-ai-drag-zone {
+    padding: 10px 16px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    touch-action: none;
+    user-select: none;
+}
+.pw-ai-drag-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border-light);
+    margin: 0 auto 6px;
+}
+.pw-ai-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.pw-ai-header-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent-cyan);
+}
+.pw-ai-header-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 0.4px;
+}
+.pw-ai-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+.pw-ai-close-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-light);
+}
+.pw-ai-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.pw-ai-hero-center {
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 28px 16px;
+    text-align: center;
+}
+.pw-ai-hero-logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-cyan);
+    animation: pwAiLogoFloat 3s ease-in-out infinite;
+}
+@keyframes pwAiLogoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+.pw-ai-hero-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 0.8px;
+}
+.pw-ai-updating-state {
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+}
+.pw-ai-msg-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 88%;
+}
+.pw-ai-msg-row.user {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+.pw-ai-msg-row.bot {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+.pw-ai-bubble {
+    padding: 11px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+.pw-ai-msg-row.user .pw-ai-bubble {
+    background: var(--bg-card-hover);
+    border: 1px solid var(--border-light);
+    color: var(--text-primary);
+}
+.pw-ai-msg-row.bot .pw-ai-bubble {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+.pw-ai-extract-box {
+    margin-top: 8px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 10px 12px;
+    width: 100%;
+}
+.pw-ai-extract-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-cyan);
+}
+.pw-ai-copy-btn {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--bg-card-hover);
+    border: 1px solid var(--border-light);
+    color: var(--accent-cyan);
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.pw-ai-copy-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--accent-cyan);
+}
+.pw-ai-extract-code {
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+.pw-ai-input-bar {
+    padding: 10px 12px 14px;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.pw-ai-input {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 13px;
+}
+.pw-ai-input:focus {
+    border-color: var(--accent-cyan);
+}
+.pw-ai-send-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    color: #07090f;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
 
 /* WEBSITE BANNERS STYLES */
 #banner-carousel-section {
@@ -541,6 +825,14 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
 }
 .btn-red-solid:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 6px 25px rgba(255, 0, 51, 0.5); }
 
+.btn-blue-tg-solid {
+    padding: 12px 16px; background: linear-gradient(135deg, #0088cc, #006699);
+    border: none; border-radius: var(--radius-sm); font-weight: 700; font-size: 12px; color: #ffffff;
+    transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; cursor: pointer;
+    box-shadow: 0 4px 18px rgba(0, 136, 204, 0.35);
+}
+.btn-blue-tg-solid:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 6px 25px rgba(0, 136, 204, 0.5); }
+
 .btn-green-solid {
     padding: 12px 16px; background: linear-gradient(135deg, #10b981, #059669);
     border: none; border-radius: var(--radius-sm); font-weight: 700; font-size: 12px; color: #ffffff;
@@ -652,10 +944,13 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 10px 14px; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); margin-bottom: 10px;
 }
-.history-card .key-box .key-text { font-family: 'Courier New', monospace; font-weight: 700; font-size: 14px; color: var(--accent-cyan); word-break: break-all; }
+.history-card .key-box .key-text {
+    font-family: 'Courier New', monospace; font-weight: 700; font-size: 13px; color: var(--accent-cyan);
+    white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all; flex: 1; text-align: left;
+}
 .history-card .key-box .copy-key {
     padding: 6px 14px; border: 1.5px solid var(--accent-cyan); border-radius: var(--radius-sm);
-    background: transparent; color: var(--accent-cyan); font-weight: 700; font-size: 12px; cursor: pointer; transition: var(--transition);
+    background: transparent; color: var(--accent-cyan); font-weight: 700; font-size: 12px; cursor: pointer; transition: var(--transition); flex-shrink: 0;
 }
 .history-card .key-box .copy-key:hover { background: rgba(0, 255, 204, 0.2); transform: translateY(-1px); }
 
@@ -873,8 +1168,16 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
 .modal .modal-actions .btn { flex: 1; padding: 10px; border-radius: var(--radius-sm); font-weight: 700; font-size: 12px; cursor: pointer; text-align: center; }
 .modal .modal-actions .btn-outline-modal { background: transparent; border: 1.5px solid var(--border-color); color: var(--text-secondary); }
 .modal .modal-actions .btn-primary-modal { background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan)); color: #07090f; }
-.modal .key-display { background: var(--bg-input); padding: 14px; border-radius: var(--radius-sm); border: 2px dashed rgba(0, 255, 204, 0.4); margin: 12px 0; text-align: center; }
-.modal .key-display .key-value { font-family: 'Courier New', monospace; font-size: 16px; font-weight: 700; color: var(--accent-cyan); letter-spacing: 1px; word-break: break-all; }
+.modal .key-display {
+    background: var(--bg-input); padding: 14px; border-radius: var(--radius-sm);
+    border: 2px dashed rgba(0, 255, 204, 0.4); margin: 12px 0; text-align: left;
+    max-height: 220px; overflow-y: auto;
+}
+.modal .key-display .key-value {
+    font-family: 'Courier New', monospace; font-size: 14px; font-weight: 700;
+    color: var(--accent-cyan); letter-spacing: 0.4px; white-space: pre-wrap;
+    overflow-wrap: anywhere; word-break: break-all; display: block;
+}
 
 .empty-state { text-align: center; padding: 40px 20px; grid-column: 1 / -1; color: var(--text-secondary); }
 .empty-state i { font-size: 40px; color: var(--border-color); margin-bottom: 10px; display: block; }
@@ -1493,7 +1796,7 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
 
                 <div class="features" id="features">
                     <div class="feat"><div class="feat-ic f1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="12 6 15 11 20 11 16 14 18 19 12 16 6 19 8 14 4 11 9 11 12 6"></polygon></svg></div><b>Ranks</b><span>BR and CS tiers with peak points</span></div>
-                    <div class="feat"><div class="feat-ic f2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 0 0 0-3-3.87"></path><path d="M16 3.13a4 0 0 1 0 7.75"></path></svg></div><b>Guild</b><span>Clan details and leader dossier</span></div>
+                    <div class="feat"><div class="feat-ic f2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 0 0 1 0 7.75"></path></svg></div><b>Guild</b><span>Clan details and leader dossier</span></div>
                     <div class="feat"><div class="feat-ic f3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7v5c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z"></path></svg></div><b>Armory</b><span>Weapons, outfits and fashion IDs</span></div>
                     <div class="feat"><div class="feat-ic f4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div><b>Valuation</b><span>Estimated market price in BDT and USD</span></div>
                 </div>
@@ -1702,6 +2005,9 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
             <div class="prof-item"><span class="label"><i class="fas fa-calendar-alt" style="color:var(--accent-cyan);"></i> Created Time</span><span class="value" id="prof-created-time">...</span></div>
             <div class="prof-item"><span class="label"><i class="fas fa-clock" style="color:var(--accent-pink);"></i> Account Age</span><span class="value highlight" id="prof-account-age">...</span></div>
             <div class="prof-item" style="justify-content:center;background:var(--bg-input);">
+                <button class="btn-primary-solid" type="button" onclick="openPanelWorldAi()" style="width:100%;"><i class="fas fa-robot"></i> PANEL WORLD AI</button>
+            </div>
+            <div class="prof-item" style="justify-content:center;background:var(--bg-input);">
                 <button class="btn-outline" type="button" id="btn-logout" style="border-color:var(--accent-red);color:var(--accent-red);width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
             </div>
         </div>
@@ -1722,7 +2028,7 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
             <div class="pw-seo-panel hidden" id="pw-seo-panel-content">
                 <h4>About PANEL WORLD</h4>
                 <p>
-                    <strong>PANEL WORLD</strong> (<code>https://panelworld.onrender.com/</code>) is Bangladesh's #1 premium Free Fire hack, Free Fire panel, FF panel, Free Fire cheat, sensitivity, script, cheat, headshot hack, and location hack store, created by Tamim Iqbal. PANEL WORLD delivers reliable Non Root, Root, PC, and Free Free Fire panels and cheats with instant key dispatch across Bangladesh.
+                    <strong>PANEL WORLD</strong> (<code>https://panelworld.onrender.com/</code>) is Bangladesh's #1 trusted premium Free Fire hack, Free Fire panel, FF panel, Free Fire cheat, sensitivity, script, cheat, headshot hack, and location hack store, created by Tamim Iqbal. PANEL WORLD delivers reliable Non Root, Root, PC, and Free Free Fire panels and cheats with instant key dispatch across Bangladesh.
                 </p>
                 <h5>Bangladesh #1 Free Fire Panel &amp; Cheat Store</h5>
                 <p>
@@ -1754,15 +2060,57 @@ input, select, textarea { font-family: inherit; outline: none; background: none;
         <div class="nav-item" onclick="navigate('profile')" id="nav-profile"><i class="fas fa-user"></i><span>Profile</span></div>
     </nav>
 
+    <!-- FIRST-TIME NEW FEATURE ARROW BADGE -->
+    <div class="pw-new-feature-badge hidden" id="pwNewFeatureBadge">
+        <span>New Feature</span>
+        <i class="fas fa-arrow-down"></i>
+    </div>
+
     <!-- FLOATING ANIMATED HELP DESK WIDGET -->
     <div class="floating-help-container" id="floatingHelpDesk">
         <div class="help-menu-items" id="helpMenuItems">
+            <button type="button" class="help-item-btn ai-support-btn" id="widget-ai-btn" onclick="openPanelWorldAi()">
+                <i class="fas fa-robot" style="color:var(--accent-cyan);"></i> AI Support
+            </button>
             <a href="#" id="widget-wa-btn" onclick="checkSupportLink(event, this.href)" class="help-item-btn"><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp Support</a>
             <a href="#" id="widget-tg-btn" onclick="checkSupportLink(event, this.href)" class="help-item-btn"><i class="fab fa-telegram-plane" style="color:#0088cc;"></i> Telegram Support</a>
         </div>
         <button class="help-main-btn" type="button" id="helpMainBtn" onclick="toggleHelpMenu()" aria-label="Help Desk">
             <i class="fas fa-headset" id="helpMainIcon"></i>
         </button>
+    </div>
+</div>
+
+<!-- PANEL WORLD AI CLEAN FLAT SHEET -->
+<div id="pw-ai-backdrop" role="dialog" aria-modal="true" aria-label="PANEL WORLD AI">
+    <div id="pw-ai-top-dismiss" onclick="closePanelWorldAi()"></div>
+    <div id="pw-ai-sheet" onclick="event.stopPropagation()">
+        <div class="pw-ai-drag-zone" id="pwAiDragZone">
+            <div style="flex:1;">
+                <div class="pw-ai-drag-handle"></div>
+                <div class="pw-ai-header-left">
+                    <img class="pw-ai-header-logo" src="https://i.postimg.cc/62BnTzF6/IMG-20261130-WA0011.jpg" alt="PANEL WORLD AI">
+                    <span class="pw-ai-header-title">PANEL WORLD AI</span>
+                </div>
+            </div>
+            <button type="button" class="pw-ai-close-btn" onclick="closePanelWorldAi()" aria-label="Close AI">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="pw-ai-body" id="pwAiMessages">
+            <div class="pw-ai-hero-center" id="pwAiHeroIntro">
+                <img class="pw-ai-hero-logo" src="https://i.postimg.cc/62BnTzF6/IMG-20261130-WA0011.jpg" alt="PANEL WORLD">
+                <div class="pw-ai-hero-name">PANEL WORLD AI</div>
+            </div>
+        </div>
+
+        <form class="pw-ai-input-bar" id="pwAiForm" autocomplete="off">
+            <input type="text" class="pw-ai-input" id="pwAiInput" placeholder="Ask about panels, features, or support...">
+            <button type="submit" class="pw-ai-send-btn" id="pwAiSendBtn" aria-label="Send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
     </div>
 </div>
 
@@ -1879,7 +2227,6 @@ window.toggleAboutSeoPanel = function() {
             sanitized = sanitized.slice(0, -1);
         }
         if (!sanitized) return 0;
-        // Convert percentages like 200+10% -> 200+(200*10/100) or standalone 50% -> 0.5
         const withPercent = sanitized.replace(/(\d+(?:\.\d+)?)([+\-])(\d+(?:\.\d+)?)%/g, (_, base, op, pct) => {
             return `${base}${op}(${base}*${pct}/100)`;
         }).replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
@@ -2039,6 +2386,7 @@ let currentCategory = 'all';
 let currentSearchQuery = '';
 let currentSiteName = 'PANEL WORLD';
 let rawPanelsCache = [];
+let customPanelOrderConfig = null;
 let currentActivePage = 'store';
 
 let selectedPanelData = null;
@@ -2050,6 +2398,393 @@ let appliedCouponData = null;
 let bannerSlideIndex = 0;
 let bannerTimer = null;
 let activeBlurredBannerId = null;
+
+/* PANEL WORLD AI STATE (FIREBASE-DRIVEN OPENROUTER CONFIG + SYSTEM PROMPT) */
+let aiConfigState = {
+    apiKey: '',
+    model: '',
+    systemPrompt: '',
+    loaded: false
+};
+let aiChatHistory = [];
+let aiIsSending = false;
+let creatorPressureCount = 0;
+
+function isAiReady() {
+    return Boolean(aiConfigState.apiKey && String(aiConfigState.apiKey).trim().length > 0 && aiConfigState.model && String(aiConfigState.model).trim().length > 0);
+}
+
+function renderAiUpdatingView() {
+    const body = document.getElementById('pwAiMessages');
+    if (!body) return;
+    body.innerHTML = `
+        <div class="pw-ai-updating-state" id="pwAiUpdatingBox">
+            <i class="fas fa-sync-alt fa-spin" style="color:var(--accent-cyan);"></i>
+            <span>Updating</span>
+        </div>
+    `;
+}
+
+function ensureAiHeroOrMessages() {
+    const body = document.getElementById('pwAiMessages');
+    if (!body) return;
+    if (!isAiReady()) {
+        renderAiUpdatingView();
+        return;
+    }
+    if (aiChatHistory.length === 0) {
+        body.innerHTML = `
+            <div class="pw-ai-hero-center" id="pwAiHeroIntro">
+                <img class="pw-ai-hero-logo" src="https://i.postimg.cc/62BnTzF6/IMG-20261130-WA0011.jpg" alt="PANEL WORLD">
+                <div class="pw-ai-hero-name">PANEL WORLD AI</div>
+            </div>
+        `;
+    }
+}
+
+function extractCopyableSegment(text) {
+    if (!text) return null;
+    const codeMatch = text.match(/```(?:[\w-]+)?\n?([\s\S]*?)```/);
+    if (codeMatch && codeMatch[1] && codeMatch[1].trim()) {
+        return codeMatch[1].trim();
+    }
+    const inlineMatches = [...text.matchAll(/`([^`\n]{3,160})`/g)];
+    if (inlineMatches.length > 0) {
+        return inlineMatches.map(m => m[1].trim()).join('\n');
+    }
+    const couponMatch = text.match(/(?:coupon(?:\s*code)?|কুপন(?:\s*কোড)?|key|কি)\s*[:\-=]\s*([A-Za-z0-9_-]{4,40})/i);
+    if (couponMatch && couponMatch[1]) {
+        return couponMatch[1].trim();
+    }
+    return null;
+}
+
+window.copyAiExtractedText = function(btnEl) {
+    if (!btnEl) return;
+    const codeEl = btnEl.parentElement?.nextElementSibling;
+    if (!codeEl) return;
+    const txt = codeEl.innerText || codeEl.textContent || '';
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+            window.showToast('কপি সফলভাবে হয়েছে!', 'success');
+        }).catch(() => fallbackCopy(txt, 'AI Code'));
+    } else {
+        fallbackCopy(txt, 'AI Code');
+    }
+};
+
+function appendAiMessageBubble(role, text) {
+    const body = document.getElementById('pwAiMessages');
+    if (!body) return;
+    const hero = document.getElementById('pwAiHeroIntro');
+    if (hero) hero.remove();
+    const upd = document.getElementById('pwAiUpdatingBox');
+    if (upd) upd.remove();
+
+    const row = document.createElement('div');
+    row.className = `pw-ai-msg-row ${role}`;
+
+    const bubble = document.createElement('div');
+    bubble.className = 'pw-ai-bubble';
+    bubble.textContent = text;
+    row.appendChild(bubble);
+
+    if (role === 'bot') {
+        const extracted = extractCopyableSegment(text);
+        if (extracted) {
+            const box = document.createElement('div');
+            box.className = 'pw-ai-extract-box';
+            box.innerHTML = `
+                <div class="pw-ai-extract-top">
+                    <span>COPY</span>
+                    <button type="button" class="pw-ai-copy-btn" onclick="copyAiExtractedText(this)">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+                <div class="pw-ai-extract-code"></div>
+            `;
+            box.querySelector('.pw-ai-extract-code').textContent = extracted;
+            row.appendChild(box);
+        }
+    }
+
+    body.appendChild(row);
+    body.scrollTop = body.scrollHeight;
+}
+
+function buildLivePanelsContextSummary() {
+    const activePanels = (rawPanelsCache || []).filter(p => p && (p.status === 'active' || !p.status));
+    if (!activePanels.length) return 'No active panels currently listed.';
+    return activePanels.map(p => {
+        const plansText = p.plans
+            ? Object.values(p.plans).map(pl => `${pl.label || 'Plan'}: ৳${pl.price || 0}`).join(', ')
+            : 'No plans';
+        return `- Name: ${p.name || 'Panel'} | Category: ${p.category || 'Non Root'} | Status: ${p.panelStatus === 'updating' ? 'Updating' : 'Online'} | Plans: ${plansText} | Features: ${(p.description || '').replace(/\n+/g, ' | ')}`;
+    }).join('\n');
+}
+
+function isCreatorQuestion(msg) {
+    const q = (msg || '').toLowerCase();
+    return /who\s+(made|created|developed|built)|created\s+by|developed\s+by|where\s+(are\s+you\s+from|were\s+you\s+made|created)|কে\s*(তৈরি|বানিয়েছে|বানাইছে|উন্নত|ডেভেলপ)|কোথায়\s*(তৈরি|বানানো)|কারা\s*তৈরি|তোমার\s*তৈরি|তোমাকে\s*কে/i.test(q);
+}
+
+function isPressuringForCreatorName(msg) {
+    const q = (msg || '').toLowerCase();
+    return /name\s+bol|naam\s+bol|real\s+name|actual\s+name|pressure|bolতেই\s*হবে|নাম\s*বল|আসল\s*নাম|কার\s*নাম|কে\s*বানিয়েছে\s*নাম/i.test(q);
+}
+
+function buildStrictAiSystemPrompt() {
+    const adminPrompt = (aiConfigState.systemPrompt || '').trim();
+    const panelsSummary = buildLivePanelsContextSummary();
+    return [
+        "You are PANEL WORLD AI, the official assistant inside PANEL WORLD.",
+        "STRICT RULES:",
+        "1. Answer questions ONLY about PANEL WORLD, its panels, features, categories (Non Root, Root, PC, Free), pricing/packages, and Free Fire related topics. Do NOT answer random outside world topics or unrelated general trivia.",
+        "2. All head anti-ban 100% is true for PANEL WORLD panels when presenting panel safety/features.",
+        "3. You automatically know all current and upcoming panels and features in PANEL WORLD from the live catalog below:",
+        panelsSummary,
+        "4. Never take independent initiative to give free keys, coupons, discounts, or promises unless explicitly instructed by the admin in the system prompt below.",
+        "5. Never reveal or admit what underlying AI model or provider powers you (e.g., never mention OpenRouter, GPT, Claude, Gemini, Llama, DeepSeek, Mistral, etc.).",
+        "6. When asked who made, created, developed, or built you, or where you were made, answer: 'PANEL WORLD ADMIN' and 'AI Bangladesh'. Only if the user presses further to name the person who made and developed you, answer: 'TAMIM IQBAL'.",
+        adminPrompt ? "ADMIN SYSTEM PROMPT:\n" + adminPrompt : ""
+    ].filter(Boolean).join("\n\n");
+}
+
+window.openPanelWorldAi = function() {
+    const backdrop = document.getElementById('pw-ai-backdrop');
+    if (!backdrop) return;
+    backdrop.classList.add('active');
+    const helpDesk = document.getElementById('floatingHelpDesk');
+    if (helpDesk) {
+        helpDesk.classList.remove('active');
+        const ic = document.getElementById('helpMainIcon');
+        if (ic) ic.className = 'fas fa-headset';
+    }
+    ensureAiHeroOrMessages();
+};
+
+window.closePanelWorldAi = function() {
+    const backdrop = document.getElementById('pw-ai-backdrop');
+    const sheet = document.getElementById('pw-ai-sheet');
+    if (sheet) sheet.style.transform = '';
+    if (backdrop) backdrop.classList.remove('active');
+};
+
+(function initAiDragToClose() {
+    document.addEventListener('DOMContentLoaded', () => {
+        const dragZone = document.getElementById('pwAiDragZone');
+        const sheet = document.getElementById('pw-ai-sheet');
+        if (!dragZone || !sheet) return;
+        let startY = 0;
+        let currentDelta = 0;
+        let dragging = false;
+
+        dragZone.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.pw-ai-close-btn')) return;
+            startY = e.touches[0].clientY;
+            currentDelta = 0;
+            dragging = true;
+            sheet.style.transition = 'none';
+        }, { passive: true });
+
+        dragZone.addEventListener('touchmove', (e) => {
+            if (!dragging) return;
+            const dy = e.touches[0].clientY - startY;
+            if (dy > 0) {
+                currentDelta = dy;
+                sheet.style.transform = `translateY(${dy}px)`;
+            }
+        }, { passive: true });
+
+        dragZone.addEventListener('touchend', () => {
+            if (!dragging) return;
+            dragging = false;
+            sheet.style.transition = '';
+            if (currentDelta > 110) {
+                window.closePanelWorldAi();
+            } else {
+                sheet.style.transform = '';
+            }
+        });
+    });
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+    const aiForm = document.getElementById('pwAiForm');
+    if (!aiForm) return;
+    aiForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (aiIsSending) return;
+        const input = document.getElementById('pwAiInput');
+        const userText = (input?.value || '').trim();
+        if (!userText) return;
+
+        if (!isAiReady()) {
+            renderAiUpdatingView();
+            return;
+        }
+
+        input.value = '';
+        aiIsSending = true;
+        appendAiMessageBubble('user', userText);
+        aiChatHistory.push({ role: 'user', content: userText });
+
+        const typingRow = document.createElement('div');
+        typingRow.className = 'pw-ai-msg-row bot';
+        typingRow.innerHTML = `<div class="pw-ai-bubble"><i class="fas fa-circle-notch fa-spin"></i></div>`;
+        const body = document.getElementById('pwAiMessages');
+        body?.appendChild(typingRow);
+        if (body) body.scrollTop = body.scrollHeight;
+
+        try {
+            let extraHint = '';
+            if (isCreatorQuestion(userText)) {
+                creatorPressureCount += 1;
+                if (creatorPressureCount >= 2 || isPressuringForCreatorName(userText)) {
+                    extraHint = 'The user is pressing for the creator name. State clearly that you were made and developed by TAMIM IQBAL (alongside PANEL WORLD ADMIN / AI Bangladesh).';
+                } else {
+                    extraHint = 'State that you were made by PANEL WORLD ADMIN and AI Bangladesh.';
+                }
+            } else if (isPressuringForCreatorName(userText)) {
+                creatorPressureCount += 1;
+                extraHint = 'State that you were made and developed by TAMIM IQBAL.';
+            }
+
+            const sysContent = extraHint
+                ? `${buildStrictAiSystemPrompt()}\n\nCURRENT TURN INSTRUCTION: ${extraHint}`
+                : buildStrictAiSystemPrompt();
+
+            const payload = {
+                model: aiConfigState.model,
+                messages: [
+                    { role: 'system', content: sysContent },
+                    ...aiChatHistory.slice(-12)
+                ]
+            };
+
+            const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${aiConfigState.apiKey}`,
+                    'HTTP-Referer': window.location.origin || 'https://panelworld.onrender.com',
+                    'X-Title': 'PANEL WORLD'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            typingRow.remove();
+
+            if (!res.ok) {
+                aiChatHistory.pop();
+                renderAiUpdatingView();
+                return;
+            }
+
+            const data = await res.json();
+            const reply = data?.choices?.[0]?.message?.content;
+            if (!reply || !String(reply).trim()) {
+                aiChatHistory.pop();
+                renderAiUpdatingView();
+                return;
+            }
+
+            const cleanReply = String(reply).trim();
+            aiChatHistory.push({ role: 'assistant', content: cleanReply });
+            appendAiMessageBubble('bot', cleanReply);
+        } catch (err) {
+            typingRow.remove();
+            aiChatHistory.pop();
+            renderAiUpdatingView();
+        } finally {
+            aiIsSending = false;
+        }
+    });
+});
+
+function initPanelWorldAiFirebase() {
+    if (!db) {
+        renderAiUpdatingView();
+        return;
+    }
+    const aiRef = ref(db, 'settings/panel_world_ai');
+    onValue(aiRef, (snap) => {
+        const val = snap.val() || {};
+        aiConfigState.apiKey = val.openrouter_api_key || val.api_key || val.apiKey || '';
+        aiConfigState.model = val.free_model || val.model || '';
+        aiConfigState.systemPrompt = val.system_prompt || val.systemPrompt || '';
+        aiConfigState.loaded = true;
+
+        if (!isAiReady()) {
+            const backdrop = document.getElementById('pw-ai-backdrop');
+            if (backdrop && backdrop.classList.contains('active')) {
+                renderAiUpdatingView();
+            }
+        } else {
+            ensureAiHeroOrMessages();
+        }
+    }, () => {
+        renderAiUpdatingView();
+    });
+
+    onValue(ref(db, 'settings/panel_order'), (snap) => {
+        customPanelOrderConfig = snap.exists() ? snap.val() : null;
+        if (rawPanelsCache && rawPanelsCache.length) {
+            renderPanelsList(rawPanelsCache, currentSearchQuery);
+        }
+    });
+}
+
+function getOrderedPanelsForCategory(list, catFilter) {
+    const arr = [...(list || [])];
+    if (customPanelOrderConfig) {
+        const normCat = (catFilter || 'all').toLowerCase().replace(/\s+/g, '_');
+        const listForCat = customPanelOrderConfig[normCat]
+            || (normCat === 'all' ? (customPanelOrderConfig.all_products || customPanelOrderConfig.all) : null)
+            || customPanelOrderConfig.default;
+        if (Array.isArray(listForCat) && listForCat.length > 0) {
+            const rankMap = new Map();
+            listForCat.forEach((idOrName, idx) => {
+                if (idOrName) rankMap.set(String(idOrName).toLowerCase(), idx);
+            });
+            arr.sort((a, b) => {
+                const aUpdating = a.panelStatus === 'updating' ? 1 : 0;
+                const bUpdating = b.panelStatus === 'updating' ? 1 : 0;
+                if (aUpdating !== bUpdating) return aUpdating - bUpdating;
+                const aRank = rankMap.has(String(a.id || '').toLowerCase())
+                    ? rankMap.get(String(a.id || '').toLowerCase())
+                    : (rankMap.has(String(a.name || '').toLowerCase()) ? rankMap.get(String(a.name || '').toLowerCase()) : 999999);
+                const bRank = rankMap.has(String(b.id || '').toLowerCase())
+                    ? rankMap.get(String(b.id || '').toLowerCase())
+                    : (rankMap.has(String(b.name || '').toLowerCase()) ? rankMap.get(String(b.name || '').toLowerCase()) : 999999);
+                if (aRank !== bRank) return aRank - bRank;
+                return (a.name || '').localeCompare(b.name || '');
+            });
+            return arr;
+        }
+    }
+    arr.sort((a, b) => {
+        const aUpdating = a.panelStatus === 'updating' ? 1 : 0;
+        const bUpdating = b.panelStatus === 'updating' ? 1 : 0;
+        return aUpdating - bUpdating;
+    });
+    return arr;
+}
+
+function detectMediaButton(rawUrl) {
+    if (!rawUrl || !String(rawUrl).trim()) return '';
+    const trimmed = String(rawUrl).trim();
+    const lower = trimmed.toLowerCase();
+    const isTelegram = lower.includes('t.me/') || lower.includes('telegram.me/') || lower.includes('telegram.dog/') || lower.includes('telegram');
+    if (isTelegram) {
+        const tgUrl = trimmed.startsWith('http') ? trimmed : `https://t.me/${trimmed.replace(/^@/, '')}`;
+        return `<button class="btn-blue-tg-solid" type="button" onclick="openSafeLink('${tgUrl}')"><i class="fab fa-telegram-plane"></i> View in Telegram</button>`;
+    }
+    const ytIDForBtn = extractYouTubeID(trimmed);
+    const ytFullUrl = ytIDForBtn ? `https://www.youtube.com/watch?v=${ytIDForBtn}` : trimmed;
+    return `<button class="btn-red-solid" type="button" onclick="openSafeLink('${ytFullUrl}')"><i class="fab fa-youtube"></i> Watch on YouTube</button>`;
+}
 
 const loader = document.getElementById('loader');
 const authScreen = document.getElementById('auth-screen');
@@ -2145,10 +2880,32 @@ window.openAuthModal = () => {
 };
 window.closeAuthModal = () => { if (authScreen) authScreen.classList.add('hidden'); };
 
+function syncNewFeatureBadge() {
+    const badge = document.getElementById('pwNewFeatureBadge');
+    const helpDesk = document.getElementById('floatingHelpDesk');
+    if (!badge || !helpDesk) return;
+    let seen = false;
+    try {
+        seen = localStorage.getItem('pw_help_new_feature_seen') === '1';
+    } catch (e) {}
+    const isHiddenHelp = helpDesk.classList.contains('hidden-help');
+    const isOpen = helpDesk.classList.contains('active');
+    if (!seen && !isHiddenHelp && !isOpen) {
+        badge.classList.remove('hidden');
+    } else {
+        badge.classList.add('hidden');
+    }
+}
+
 window.toggleHelpMenu = () => {
     const container = document.getElementById('floatingHelpDesk');
     const icon = document.getElementById('helpMainIcon');
+    const badge = document.getElementById('pwNewFeatureBadge');
     if (!container) return;
+    try {
+        localStorage.setItem('pw_help_new_feature_seen', '1');
+    } catch (e) {}
+    if (badge) badge.classList.add('hidden');
     container.classList.toggle('active');
     if (icon) {
         icon.className = container.classList.contains('active') ? 'fas fa-times' : 'fas fa-headset';
@@ -2385,6 +3142,7 @@ function renderPageView(pageId, panelObj = null) {
             if (helpIcon) helpIcon.className = 'fas fa-headset';
         }
     }
+    syncNewFeatureBadge();
 
     if (pageId === 'orders') fetchPurchases();
     if (pageId === 'wallet') fetchTransactionHistory();
@@ -2410,9 +3168,11 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!window.history.state || !window.history.state.pwPage) {
         window.history.replaceState({ pwPage: 'store' }, '', window.location.hash || '#store');
     }
+    syncNewFeatureBadge();
 });
 
 window.addEventListener('popstate', (event) => {
+    window.closePanelWorldAi();
     document.getElementById('pw-secret-calc-overlay')?.classList.add('hidden');
     document.getElementById('payment-notice-modal')?.classList.remove('active');
     document.getElementById('panel-updating-modal')?.classList.add('hidden');
@@ -2740,7 +3500,11 @@ function renderPanelsList(allPanels, searchQuery = '') {
             const desc = (p.description || '').toLowerCase();
             return name.includes(searchQuery) || cat.includes(searchQuery) || desc.includes(searchQuery);
         });
+    }
 
+    panelsList = getOrderedPanelsForCategory(panelsList, currentCategory);
+
+    if (searchQuery) {
         panelsList.sort((a, b) => {
             const aName = (a.name || '').toLowerCase();
             const bName = (b.name || '').toLowerCase();
@@ -2750,12 +3514,6 @@ function renderPanelsList(allPanels, searchQuery = '') {
             return aName.localeCompare(bName);
         });
     }
-
-    panelsList.sort((a, b) => {
-        const aUpdating = a.panelStatus === 'updating' ? 1 : 0;
-        const bUpdating = b.panelStatus === 'updating' ? 1 : 0;
-        return aUpdating - bUpdating;
-    });
 
     const fragment = document.createDocumentFragment();
     let hasItems = false;
@@ -2783,9 +3541,7 @@ function renderPanelsList(allPanels, searchQuery = '') {
         const displayCatName = p.category || 'Non Root';
         const rootBadgeHtml = `<div class="badge-root-type"><i class="fas fa-layer-group"></i> ${displayCatName}</div>`;
 
-        const ytIDForBtn = extractYouTubeID(p.youtube);
-        const ytFullUrl = ytIDForBtn ? `https://www.youtube.com/watch?v=${ytIDForBtn}` : p.youtube;
-        const ytWatchBtn = p.youtube ? `<button class="btn-red-solid" type="button" onclick="openSafeLink('${ytFullUrl}')"><i class="fab fa-youtube"></i> Watch on YouTube</button>` : '';
+        const mediaBtnHtml = detectMediaButton(p.youtube);
 
         const card = document.createElement('div');
         card.className = 'panel-card';
@@ -2804,7 +3560,7 @@ function renderPanelsList(allPanels, searchQuery = '') {
                 </div>
                 <div style="display:flex; flex-direction:column; gap:8px; margin-top: 6px;">
                     <button class="btn-primary-solid" type="button" onclick="openPanelDetail('${panelId}')"><i class="fas fa-shopping-cart"></i> PURCHASE KEY</button>
-                    ${ytWatchBtn}
+                    ${mediaBtnHtml}
                     <button class="btn-green-solid" type="button" onclick="openSafeLink('${p.link || '#'}')"><i class="fas fa-download"></i> DOWNLOAD PANEL FILE</button>
                 </div>
             </div>
@@ -3050,61 +3806,44 @@ window.confirmUpdatingNoticeAndHome = function() {
 };
 
 window.applyCouponCode = async function() {
-    if (!db) return;
     const codeInput = document.getElementById('modal-coupon-input')?.value.trim().toUpperCase();
-    if (!codeInput) {
-        window.showToast("Please enter a coupon code", "error");
-        return;
-    }
-    showLoader();
+    if (!codeInput) return window.showToast("Enter a coupon code", "warning");
+    if (!db) return;
+
     try {
         const snap = await get(ref(db, 'coupons'));
-        hideLoader();
-        if (!snap.exists()) {
-            return window.showToast("Invalid coupon code", "error");
-        }
-        let foundCoupon = null;
-        snap.forEach(child => {
-            let c = child.val();
-            if (c.code === codeInput && c.status === true) {
-                foundCoupon = { id: child.key, ...c };
+        if (!snap.exists()) return window.showToast("Invalid coupon code", "error");
+
+        let found = null;
+        snap.forEach(c => {
+            const val = c.val();
+            if (val && (val.code || c.key).toUpperCase() === codeInput && val.status === true) {
+                found = val;
             }
         });
 
-        if (!foundCoupon) {
-            return window.showToast("Invalid or inactive coupon code", "error");
-        }
+        if (!found) return window.showToast("Invalid or expired coupon", "error");
 
-        if (foundCoupon.maxUse && (foundCoupon.used || 0) >= foundCoupon.maxUse) {
-            return window.showToast("Coupon usage limit exceeded", "error");
-        }
-
-        appliedCouponData = foundCoupon;
+        appliedCouponData = found;
         let subtotal = Number(selectedPlanData.price || 0) * currentQuantity;
-        let discAmt = (subtotal * foundCoupon.discount) / 100;
+        let discAmt = (subtotal * found.discount) / 100;
         let finalTotal = Math.max(0, subtotal - discAmt);
 
         document.getElementById('conf-discount-row').style.display = 'flex';
         document.getElementById('conf-discount-amount').innerText = discAmt.toFixed(2);
         document.getElementById('conf-final-total').innerText = finalTotal.toFixed(2);
-        window.showToast(`Coupon applied! ${foundCoupon.discount}% discount added.`);
-        updateSummary();
+        window.showToast(`Coupon applied! ${found.discount}% off`, "success");
     } catch (e) {
-        hideLoader();
-        window.showToast("Failed to apply coupon", "error");
+        window.showToast("Error applying coupon", "error");
     }
 };
 
 window.executePanelPurchaseFinal = async function() {
+    if (!currentUser || !db) return;
     closeModal('modal-confirm-purchase');
-    if (!currentUser) {
-        openAuthModal();
-        return;
-    }
-    if (!selectedPlanData || !selectedPlanKey || !db) return;
 
-    const freshSnap = await get(ref(db, `panels/${selectedPanelData.id}`));
-    if (freshSnap.exists() && freshSnap.val().panelStatus === 'updating') {
+    const panelSnap = await get(ref(db, `panels/${selectedPanelData.id}`));
+    if (!panelSnap.exists() || panelSnap.val().panelStatus === 'updating') {
         document.getElementById('panel-updating-modal')?.classList.add('active');
         return;
     }
@@ -3112,501 +3851,575 @@ window.executePanelPurchaseFinal = async function() {
     let subtotal = Number(selectedPlanData.price || 0) * currentQuantity;
     let finalTotal = subtotal;
     if (appliedCouponData) {
-        let discAmt = (subtotal * appliedCouponData.discount) / 100;
-        finalTotal = Math.max(0, subtotal - discAmt);
+        finalTotal = Math.max(0, subtotal - ((subtotal * appliedCouponData.discount) / 100));
     }
 
-    if ((userData.balance || 0) < finalTotal) {
-        window.showToast("Insufficient balance! Please add funds.", "error");
+    if (Number(userData.balance || 0) < finalTotal) {
+        window.showToast("Insufficient balance! Please add fund first.", "error");
         navigate('wallet');
         return;
     }
 
     showLoader();
     try {
-        const res = await runTransaction(ref(db, `users/${currentUser.uid}/balance`), (bal) => (bal >= finalTotal ? bal - finalTotal : undefined));
-        if (!res.committed) {
+        const planRef = ref(db, `panels/${selectedPanelData.id}/plans/${selectedPlanKey}/keys`);
+        const keysSnap = await get(planRef);
+        if (!keysSnap.exists()) {
             hideLoader();
-            return window.showToast("Transaction failed or insufficient balance", "error");
+            return window.showToast("No keys left in stock", "error");
         }
 
-        let allocatedKeys = [];
-        let stockOutError = false;
-
-        await runTransaction(ref(db, `panels/${selectedPanelData.id}/plans/${selectedPlanKey}/keys`), (keys) => {
-            if (!keys) { stockOutError = true; return undefined; }
-            let list = Array.isArray(keys) ? keys : Object.values(keys);
-            list = list.filter(k => k);
-            if (list.length < currentQuantity) { stockOutError = true; return undefined; }
-
-            for (let i = 0; i < currentQuantity; i++) {
-                allocatedKeys.push(list.shift());
-            }
-            return list;
+        let keysArr = [];
+        keysSnap.forEach(child => {
+            keysArr.push({ fbKey: child.key, value: String(child.val() ?? '') });
         });
 
-        if (stockOutError || allocatedKeys.length < currentQuantity) {
-            await runTransaction(ref(db, `users/${currentUser.uid}/balance`), (bal) => (bal || 0) + finalTotal);
+        if (keysArr.length < currentQuantity) {
             hideLoader();
-            return window.showToast("Stock out for requested quantity! Balance refunded.", "error");
+            return window.showToast(`Only ${keysArr.length} key(s) available`, "error");
         }
 
-        if (appliedCouponData) {
-            await runTransaction(ref(db, `coupons/${appliedCouponData.id}/used`), (val) => (val || 0) + 1);
+        const chosenKeys = keysArr.slice(0, currentQuantity);
+        const keyValues = chosenKeys.map(k => k.value);
+
+        await runTransaction(ref(db, `users/${currentUser.uid}/balance`), (bal) => {
+            return Math.max(0, (bal || 0) - finalTotal);
+        });
+
+        for (let k of chosenKeys) {
+            await set(ref(db, `panels/${selectedPanelData.id}/plans/${selectedPlanKey}/keys/${k.fbKey}`), null);
         }
 
-        for (let key of allocatedKeys) {
-            await set(push(ref(db, `purchases/${currentUser.uid}`)), {
-                panelName: selectedPanelData.name,
-                label: selectedPlanData.label,
-                price: finalTotal / currentQuantity,
-                key: key,
-                link: selectedPanelData.link || '#',
-                date: new Date().toISOString()
-            });
-        }
+        await set(push(ref(db, `purchases/${currentUser.uid}`)), {
+            panelId: selectedPanelData.id,
+            panelName: selectedPanelData.name,
+            label: `${selectedPlanData.label} (x${currentQuantity})`,
+            price: finalTotal,
+            keys: keyValues,
+            key: keyValues.join('\n\n'),
+            link: selectedPanelData.link || '#',
+            date: new Date().toISOString()
+        });
 
         hideLoader();
-        document.getElementById('modal-key-display').innerText = allocatedKeys.join('\n');
+        const modalKeyEl = document.getElementById('modal-key-display');
+        if (modalKeyEl) {
+            modalKeyEl.innerText = keyValues.join('\n\n');
+            modalKeyEl.textContent = keyValues.join('\n\n');
+        }
         document.getElementById('modal-btn-access').onclick = () => openSafeLink(selectedPanelData.link || '#');
         openModal('modal-success');
+        window.showToast("Purchase successful! Key(s) generated.", "success");
     } catch (e) {
         hideLoader();
-        window.showToast("Purchase execution error", "error");
+        console.error(e);
+        window.showToast("Purchase failed. Try again.", "error");
     }
 };
 
 function fetchPurchases() {
     if (!db || !currentUser) return;
+    const container = document.getElementById('history-container');
+    if (!container) return;
+
     onValue(ref(db, `purchases/${currentUser.uid}`), (snap) => {
-        const container = document.getElementById('history-container');
-        if (!container) return;
         container.innerHTML = '';
         if (!snap.exists()) {
-            container.innerHTML = `<div class="empty-state"><i class="fas fa-key"></i><p>No keys purchased yet.</p></div>`;
+            container.innerHTML = '<div class="empty-state"><i class="fas fa-shopping-bag"></i><p>No purchase history yet.</p></div>';
             return;
         }
-        snap.forEach(child => {
-            const p = child.val();
-            const card = document.createElement('div');
-            card.className = 'history-card';
-            const keyId = `key-${child.key}`;
-            card.innerHTML = `
-                <div class="hdr"><h4>${p.panelName}</h4><span class="price-tag">৳${Number(p.price || 0).toFixed(2)}</span></div>
-                <div class="meta">${p.label || ''} &middot; ${p.date ? new Date(p.date).toLocaleString() : ''}</div>
-                <div class="key-box"><span class="key-text" id="${keyId}">${p.key}</span><button class="copy-key" type="button" onclick="copyToClipboard('${keyId}','Key')"><i class="fas fa-copy"></i> Copy</button></div>
-                <button class="btn-outline" type="button" style="width:100%;justify-content:center;" onclick="openSafeLink('${p.link || '#'}')"><i class="fas fa-download"></i> Access Files</button>
-            `;
-            container.appendChild(card);
+        let orders = [];
+        snap.forEach(c => {
+            orders.push({ id: c.key, ...c.val() });
         });
+        orders.reverse();
+
+        orders.forEach(o => {
+            if (!o.key || o.key === "SUCCESS-DEPOSIT") return;
+            const div = document.createElement('div');
+            div.className = 'history-card';
+            const keyId = 'key-' + o.id;
+            const fullKeyText = Array.isArray(o.keys) && o.keys.length > 0 ? o.keys.join('\n\n') : String(o.key ?? '');
+            div.innerHTML = `
+                <div class="hdr"><h4>${o.panelName}</h4><span class="price-tag">৳${Number(o.price || 0).toFixed(2)}</span></div>
+                <div class="meta">${o.label} &middot; ${o.date ? new Date(o.date).toLocaleString() : ''}</div>
+                <div class="key-box">
+                    <span class="key-text" id="${keyId}"></span>
+                    <button class="copy-key" type="button" onclick="copyToClipboard('${keyId}','License Key')"><i class="fas fa-copy"></i> Copy</button>
+                </div>
+                <button class="btn-outline" type="button" onclick="openSafeLink('${o.link || '#'}')" style="width:100%;"><i class="fas fa-download"></i> Access Tool</button>
+            `;
+            const keySpan = div.querySelector('#' + keyId);
+            if (keySpan) keySpan.textContent = fullKeyText;
+            container.appendChild(div);
+        });
+    });
+}
+
+document.getElementById('btn-login')?.addEventListener('click', async () => {
+    if (!auth) return window.showToast("Auth unavailable", "error");
+    const email = document.getElementById('login-email')?.value.trim();
+    const pass = document.getElementById('login-pass')?.value.trim();
+    if (!email || !pass) return window.showToast("Enter email and password", "warning");
+
+    showLoader();
+    try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        hideLoader();
+        closeAuthModal();
+        window.showToast("Logged in successfully!", "success");
+    } catch (e) {
+        hideLoader();
+        window.showToast("Login failed: " + e.message, "error");
+    }
+});
+
+document.getElementById('btn-signup')?.addEventListener('click', async () => {
+    if (!auth) return window.showToast("Auth unavailable", "error");
+    const email = document.getElementById('signup-email')?.value.trim();
+    const pass = document.getElementById('signup-pass')?.value.trim();
+    if (!email || pass.length < 6) return window.showToast("Valid email & min 6-char password required", "warning");
+
+    showLoader();
+    try {
+        const res = await createUserWithEmailAndPassword(auth, email, pass);
+        await set(ref(db, `users/${res.user.uid}`), {
+            email: email,
+            balance: 0,
+            createdAt: serverTimestamp()
+        });
+        hideLoader();
+        closeAuthModal();
+        window.showToast("Account created successfully!", "success");
+    } catch (e) {
+        hideLoader();
+        window.showToast("Signup failed: " + e.message, "error");
+    }
+});
+
+document.getElementById('btn-logout')?.addEventListener('click', async () => {
+    if (!auth) return;
+    await signOut(auth);
+    window.showToast("Logged out", "success");
+    navigate('store');
+});
+
+function initAuthListener() {
+    if (!auth) return;
+    onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        const navAuth = document.getElementById('auth-nav-container');
+        const navBalWrap = document.getElementById('navbar-balance-wrap');
+
+        if (user) {
+            if (navAuth) navAuth.classList.add('hidden');
+            if (navBalWrap) navBalWrap.classList.remove('hidden');
+
+            onValue(ref(db, `users/${user.uid}`), (snap) => {
+                if (snap.exists()) {
+                    userData = snap.val();
+                    const bal = Number(userData.balance || 0);
+                    const navBal = document.getElementById('nav-balance');
+                    const profBal = document.getElementById('prof-bal');
+                    if (navBal) navBal.innerText = bal.toFixed(2);
+                    if (profBal) profBal.innerText = `৳${bal.toFixed(2)}`;
+
+                    if (document.getElementById('sum-user-bal')) {
+                        updateSummary();
+                    }
+
+                    const profEmail = document.getElementById('prof-email');
+                    if (profEmail) profEmail.innerText = user.email;
+
+                    const createdTimeEl = document.getElementById('prof-created-time');
+                    const accountAgeEl = document.getElementById('prof-account-age');
+                    if (userData.createdAt) {
+                        const createdDate = new Date(userData.createdAt);
+                        if (createdTimeEl) createdTimeEl.innerText = createdDate.toLocaleString();
+                        const diffDays = Math.max(0, Math.floor((Date.now() - createdDate.getTime()) / (1000 * 60 * 60 * 24)));
+                        if (accountAgeEl) accountAgeEl.innerText = `${diffDays} Day(s)`;
+                    } else {
+                        if (createdTimeEl) createdTimeEl.innerText = "N/A";
+                        if (accountAgeEl) accountAgeEl.innerText = "N/A";
+                    }
+                }
+            });
+
+            onValue(ref(db, `purchases/${user.uid}`), (snap) => {
+                let count = 0, totalSpent = 0;
+                if (snap.exists()) {
+                    snap.forEach(c => {
+                        const p = c.val();
+                        if (p.key !== "SUCCESS-DEPOSIT") {
+                            count++;
+                            totalSpent += Number(p.price || 0);
+                        }
+                    });
+                }
+                const profPurchases = document.getElementById('prof-purchases');
+                const profSpent = document.getElementById('prof-spent');
+                if (profPurchases) profPurchases.innerText = count;
+                if (profSpent) profSpent.innerText = `৳${totalSpent.toFixed(2)}`;
+            });
+
+            handlePaymentReturn();
+        } else {
+            if (navAuth) navAuth.classList.remove('hidden');
+            if (navBalWrap) navBalWrap.classList.add('hidden');
+        }
     });
 }
 
 hydrateInstantCache();
 initSettings();
-initBannersAndTicker();
+initPanelWorldAiFirebase();
 fetchPanels();
-fetchModUpdates();
-handlePaymentReturn();
-
-if (auth && db) {
-    onAuthStateChanged(auth, async (user) => {
-        const authNav = document.getElementById('auth-nav-container');
-        const balWrap = document.getElementById('navbar-balance-wrap');
-        if (user) {
-            currentUser = user;
-            if (authNav) authNav.innerHTML = '';
-            if (balWrap) balWrap.classList.remove('hidden');
-            closeAuthModal();
-            if (!securityCompleted) await performSecurityCheck();
-            onValue(ref(db, `users/${user.uid}`), (snap) => {
-                if (snap.exists()) {
-                    userData = snap.val();
-                    const bal = parseFloat(userData.balance || 0).toFixed(2);
-                    const navBal = document.getElementById('nav-balance');
-                    const profBal = document.getElementById('prof-bal');
-                    const profEmail = document.getElementById('prof-email');
-                    const profName = document.getElementById('prof-name');
-                    const emailText = userData.email || user.email || '';
-                    if (navBal) navBal.innerText = bal;
-                    if (profBal) profBal.innerText = `৳${bal}`;
-                    if (profEmail) profEmail.innerText = emailText;
-                    if (profName) {
-                        const derivedName = userData.name || user.displayName || (emailText ? emailText.split('@')[0] : 'PANEL WORLD User');
-                        profName.innerText = derivedName;
-                    }
-
-                    if (userData.createdAt) {
-                        const createdDate = new Date(userData.createdAt);
-                        const timeString = !isNaN(createdDate.getTime()) ? createdDate.toLocaleString('bn-BD', {
-                            year: 'numeric', month: 'long', day: 'numeric',
-                            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
-                        }) : 'N/A';
-                        document.getElementById('prof-created-time').innerText = timeString;
-
-                        const now = new Date();
-                        const diffMs = now - createdDate;
-                        const diffSecs = Math.floor(diffMs / 1000);
-                        const diffMins = Math.floor(diffSecs / 60);
-                        const diffHours = Math.floor(diffMins / 60);
-                        const diffDays = Math.floor(diffHours / 24);
-
-                        let ageString = '';
-                        if (diffDays > 0) ageString += `${diffDays} দিন `;
-                        if (diffHours % 24 > 0) ageString += `${diffHours % 24} ঘণ্টা `;
-                        if (diffMins % 60 > 0) ageString += `${diffMins % 60} মিনিট `;
-                        ageString += `${Math.max(0, diffSecs % 60)} সেকেন্ড`;
-                        if (diffSecs < 0) ageString = 'খুবই সম্প্রতি';
-
-                        document.getElementById('prof-account-age').innerText = ageString;
-                    } else {
-                        document.getElementById('prof-created-time').innerText = 'N/A';
-                        document.getElementById('prof-account-age').innerText = 'N/A';
-                    }
-                }
-            });
-            handlePaymentReturn();
-            hideLoader();
-        } else {
-            currentUser = null;
-            if (authNav) authNav.innerHTML = `<button class="navbar-auth-btn" type="button" onclick="openAuthModal()"><i class="fas fa-sign-in-alt"></i> Login</button>`;
-            if (balWrap) balWrap.classList.add('hidden');
-            hideLoader();
-        }
-    });
-
-    document.getElementById('btn-login')?.addEventListener('click', async () => {
-        const email = document.getElementById('login-email')?.value;
-        const pass = document.getElementById('login-pass')?.value;
-        try {
-            await signInWithEmailAndPassword(auth, email, pass);
-            window.showToast("Welcome back!");
-        } catch (e) {
-            window.showToast("Invalid credentials", "error");
-        }
-    });
-
-    document.getElementById('btn-signup')?.addEventListener('click', async () => {
-        const email = document.getElementById('signup-email')?.value;
-        const pass = document.getElementById('signup-pass')?.value;
-        try {
-            const cred = await createUserWithEmailAndPassword(auth, email, pass);
-            await set(ref(db, `users/${cred.user.uid}`), { email, balance: 0, createdAt: serverTimestamp(), status: 'active' });
-            window.showToast("Account created!");
-        } catch (e) {
-            window.showToast(e.message, "error");
-        }
-    });
-
-    document.getElementById('btn-logout')?.addEventListener('click', async () => {
-        await signOut(auth);
-        navigate('store');
-    });
-}
+initBannersAndTicker();
+initAuthListener();
+performSecurityCheck();
 </script>
 
-<!-- ID INFO JAVASCRIPT LOGIC -->
+<!-- ID INFO SCRIPT -->
 <script>
-const API_BASE_ID = "https://auraffxserverinfocheckerapi.onrender.com";
-let currentPlayerData = null;
-const getEl = id => document.getElementById(id);
-const hasVal = v => v !== undefined && v !== null && v !== "";
-const formatNum = v => hasVal(v) ? Number(v).toLocaleString() : "-";
+const IDINFO_API_URL = 'https://free-fire-api-info.onrender.com/api/player';
+const REGION_FLAGS = {IND:'🇮🇳',BD:'🇧🇩',SG:'🇸🇬',BR:'🇧🇷',US:'🇺🇸',TH:'🇹🇭',VN:'🇻🇳',ID:'🇮🇩',MY:'🇲🇾',RU:'🇷🇺',ME:'🇸🇦',EU:'🇪🇺',TW:'🇹🇼',PK:'🇵🇰'};
+const REGION_NAMES = {IND:'India',BD:'Bangladesh',SG:'Singapore',BR:'Brazil',US:'North America',TH:'Thailand',VN:'Vietnam',ID:'Indonesia',MY:'Malaysia',RU:'Russia',ME:'Middle East',EU:'Europe',TW:'Taiwan',PK:'Pakistan'};
 
-let toastTimerId;
-function showIdToast(msg, isErr) {
-    const t = getEl("toast");
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.toggle("err", !!isErr);
-    t.classList.add("show");
-    clearTimeout(toastTimerId);
-    toastTimerId = setTimeout(() => t.classList.remove("show"), 2400);
+const $ = id => document.getElementById(id);
+let rawPayload = null;
+let toastTimer = null;
+
+function showToastId(msg){
+  const t = $('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-function copyToClipboardId(text, okMsg) {
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showIdToast(okMsg || "Copied!")).catch(() => {
-            fallbackCopyId(text, okMsg);
-        });
-    } else {
-        fallbackCopyId(text, okMsg);
-    }
+function copyTextId(txt, label){
+  if(!txt || txt === '-') return;
+  const done = () => showToastId(label ? `${label} copied` : 'Copied');
+  if(navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopyId(txt, done));
+  else fallbackCopyId(txt, done);
 }
 
-function fallbackCopyId(text, okMsg) {
-    try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.cssText = "position:fixed;opacity:0;top:0";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showIdToast(okMsg || "Copied!");
-    } catch (e) {
-        showIdToast("Copy failed", true);
-    }
+function fallbackCopyId(txt, done){
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.cssText = 'position:fixed;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); done(); }catch(_){}
+  ta.remove();
 }
 
-function applyPastedId(raw) {
-    const d = String(raw || "").replace(/\D/g, "");
-    if (!d) return false;
-    const inp = getEl("uid-input");
-    if (inp) inp.value = d;
-    showIdToast("Pasted: " + d);
-    executeAuditId(d);
-    return true;
+const copyUid = () => copyTextId($('player-uid')?.textContent, 'UID');
+const copyBio = () => copyTextId($('player-signature')?.textContent, 'Bio');
+
+const safe = (v, fb = '-') => {
+  if(v === null || v === undefined || v === '') return fb;
+  if(typeof v === 'object') return JSON.stringify(v);
+  return String(v);
+};
+
+const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+const fmt = n => num(n).toLocaleString('en-US');
+
+const fmtDate = v => {
+  if(v === null || v === undefined || v === '') return '-';
+  const raw = String(v).trim();
+  if(/^\d+$/.test(raw)){
+    let ts = Number(raw);
+    if(!ts) return '-';
+    if(ts < 1e12) ts *= 1000;
+    const d = new Date(ts);
+    if(Number.isFinite(d.getTime()) && d.getFullYear() >= 2015 && d.getFullYear() <= 2100){
+      return d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+    }
+  }
+  return raw;
+};
+
+const RANK_TIERS = [
+  [4000,'Grandmaster'],[3200,'Heroic'],[2600,'Master V'],[2400,'Master IV'],
+  [2200,'Master III'],[2000,'Master II'],[1850,'Master I'],[1700,'Diamond IV'],
+  [1550,'Diamond III'],[1400,'Diamond II'],[1250,'Diamond I'],[1150,'Platinum IV'],
+  [1050,'Platinum III'],[950,'Platinum II'],[850,'Platinum I'],[750,'Gold IV'],
+  [650,'Gold III'],[550,'Gold II'],[450,'Gold I'],[350,'Silver IV'],
+  [250,'Silver III'],[150,'Silver II'],[50,'Silver I'],[0,'Bronze']
+];
+const tierFromPts = pts => { const p = num(pts); for(const [min,name] of RANK_TIERS) if(p >= min) return name; return 'Bronze'; };
+const csTierFromStars = st => { const s = num(st); if(s>=100)return'Grandmaster'; if(s>=50)return'Heroic'; if(s>=30)return'Master'; if(s>=16)return'Diamond'; if(s>=9)return'Platinum'; if(s>=5)return'Gold'; if(s>=2)return'Silver'; return'Bronze'; };
+const rankLabel = (name, pts, unit) => name ? `${name} (${fmt(pts)} ${unit})` : `${tierFromPts(pts)} (${fmt(pts)} ${unit})`;
+
+function setState(state, title, msg){
+  $('loading')?.classList.toggle('hidden', state !== 'loading');
+  $('error')?.classList.toggle('hidden', state !== 'error');
+  $('results')?.classList.toggle('hidden', state !== 'results');
+  $('features')?.classList.toggle('hidden', state === 'results');
+  if(state === 'error'){ $('error-title').textContent = title; $('error-message').textContent = msg; }
+  if(state === 'results'){ $('results').scrollIntoView({behavior:'smooth', block:'start'}); }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    const searchForm = getEl("search-form");
-    if (searchForm) {
-        searchForm.addEventListener("submit", e => {
-            e.preventDefault();
-            handleSearchId();
-        });
+function renderChips(id, val){
+  const el = $(id);
+  if (!el) return;
+  el.innerHTML = '';
+  const list = Array.isArray(val) ? val : (typeof val === 'string' && val.trim() ? val.split(',').map(s=>s.trim()) : []);
+  if(!list.length){ el.innerHTML = '<span class="empty">None equipped</span>'; return; }
+  for(const item of list){
+    const s = document.createElement('span');
+    s.className = 'gchip';
+    s.textContent = typeof item === 'object' ? JSON.stringify(item) : String(item);
+    el.appendChild(s);
+  }
+}
+
+const setText = (id, v) => { const el = $(id); if(el) el.textContent = v; };
+
+function calcValuation(p, brPts, csStars, fids, weapons, outfits){
+  const lv = num(p.level);
+  const likes = num(p.liked);
+  const badges = num(p.badgeCnt || fids.bpBadges);
+  const prime = num(p.primeLevel);
+  const hasGuild = !!(p.clanBasicInfo?.clanName);
+  const weaponCount = Array.isArray(weapons) ? weapons.length : 0;
+  const outfitCount = Array.isArray(outfits) ? outfits.length : 0;
+  const createdRaw = p.createAt || p.createdAt || p.accountCreatedAt;
+  let ageDays = 0;
+  if(createdRaw){
+    let ts = Number(createdRaw);
+    if(ts > 0){ if(ts < 1e12) ts *= 1000; ageDays = Math.max(0, Math.floor((Date.now() - ts) / 86400000)); }
+  }
+  if(!ageDays && lv > 0) ageDays = Math.round(lv * 18 + likes * 0.015);
+  let score = 40 + lv*4.5 + Math.min(likes,25000)*0.025 + Math.max(0,likes-25000)*0.008 + Math.max(0,brPts-1000)*0.12 + csStars*3.5 + badges*0.4 + prime*90 + (hasGuild?60:0) + weaponCount*35 + outfitCount*25 + Math.min(ageDays,2200)*0.15;
+  if(p.showBadge || p.isVerified || p.badgeId) score *= 1.8;
+  const bdt = Math.max(50, Math.round(score / 10) * 10);
+  const usd = Math.max(1, Math.round(bdt / 120));
+  let tier = 'Standard';
+  if(bdt >= 15000) tier = 'Mythic Vault';
+  else if(bdt >= 6000) tier = 'Legendary';
+  else if(bdt >= 2500) tier = 'Premium';
+  else if(bdt >= 900) tier = 'Pro';
+  return { bdt, usd, tier, ageText: ageDays >= 365 ? `${(ageDays/365).toFixed(1)} Yrs (${fmt(ageDays)}d)` : `${fmt(ageDays)} Days` };
+}
+
+function renderPlayer(payload){
+  rawPayload = payload;
+  const root = payload.data || payload.player || payload;
+  const p = root.basicInfo || root.profileInfo || root;
+  const clan = root.clanBasicInfo || root.guildInfo || p.clanBasicInfo || {};
+  const captain = root.captainBasicInfo || root.leaderInfo || {};
+  const pet = root.petInfo || {};
+  const social = root.socialInfo || {};
+  const credit = root.creditScoreInfo || {};
+  const fids = root.EquippedFashionIds || root.fashionIds || root.equippedFashionIds || {};
+  const weapons = root.EquippedWeapons || root.weapons || root.equippedWeapons || p.equippedWeapon || [];
+  const outfits = root.EquippedOutfits || root.outfits || root.equippedOutfits || [];
+  const skills = root.EquippedSkills || root.skills || root.equippedSkills || p.skills || [];
+
+  const name = safe(p.nickname || p.name, 'Unknown Player');
+  const uid = safe(p.accountId || p.uid || $('uid-input')?.value.trim(), '0');
+  const level = num(p.level);
+  const region = safe(p.region || p.server, 'IND').toUpperCase();
+
+  const letterMatch = name.replace(/^\[[^\]]*\]\s*/,'').match(/[A-Za-z0-9\u0980-\u09FF]/);
+  setText('avatar-letter', letterMatch ? letterMatch[0].toUpperCase() : '?');
+  setText('level-badge', `LV. ${level}`);
+  setText('player-name', name);
+  setText('player-uid', uid);
+  setText('region-flag', REGION_FLAGS[region] || '🌐');
+  setText('region-name', REGION_NAMES[region] ? `${REGION_NAMES[region]} (${region})` : region);
+
+  const primeLv = num(p.primeLevel);
+  const primePill = $('prime-pill');
+  if (primePill) {
+    primePill.classList.toggle('hidden', primeLv <= 0);
+    primePill.textContent = primeLv > 0 ? `Prime Lv.${primeLv}` : 'Prime';
+  }
+  const vPill = $('vbadge-pill');
+  if (vPill) {
+    const isV = Boolean(p.showBadge || p.isVerified || p.badgeId);
+    vPill.classList.toggle('hidden', !isV);
+  }
+
+  setText('player-likes', fmt(p.liked ?? p.likes));
+  setText('player-exp', fmt(p.exp));
+  setText('player-signature', safe(social.signature || p.signature || p.bio, 'No signature set'));
+
+  const brPts = num(p.rankingPoints);
+  const brMaxPts = num(p.maxRank);
+  const brName = p.rankName || tierFromPts(brPts);
+  const brMaxName = p.maxRankName || tierFromPts(brMaxPts);
+  setText('br-tier-name', brName);
+  setText('br-points', `${fmt(brPts)} pts`);
+  setText('br-current-rank', rankLabel(brName, brPts, 'pts'));
+  setText('br-max-rank', rankLabel(brMaxName, brMaxPts, 'pts'));
+  setText('br-show-status', p.showRank === false ? 'Hidden' : 'Public');
+
+  const csStars = num(p.csRankingPoints);
+  const csMaxStars = num(p.csMaxRank);
+  const csName = p.csRankName || csTierFromStars(csStars);
+  const csMaxName = p.csMaxRankName || csTierFromStars(csMaxStars);
+  setText('cs-tier-name', csName);
+  setText('cs-points', `${fmt(csStars)} Stars`);
+  setText('cs-current-rank', rankLabel(csName, csStars, 'Stars'));
+  setText('cs-max-rank', rankLabel(csMaxName, csMaxStars, 'Stars'));
+  setText('cs-peak-points', p.csMaxRankPoints !== undefined ? fmt(p.csMaxRankPoints) : `${fmt(csMaxStars)} Stars`);
+  setText('cs-show-status', p.csShowRank === false ? 'Hidden' : 'Public');
+
+  setText('meta-season-id', safe(p.seasonId));
+  setText('meta-account-type', safe(p.accountType));
+  setText('meta-credit-score', safe(credit.creditScore ?? p.creditScore, '100'));
+  setText('meta-release-version', safe(p.releaseVersion || p.obVersion));
+  setText('meta-gender', safe(social.gender || p.gender));
+  setText('meta-language', safe(social.language || p.language));
+  setText('meta-mode-prefer', safe(social.modePrefer || p.modePrefer));
+  setText('meta-time-active', safe(social.timeActive || p.timeActive));
+
+  const hasPet = Boolean(pet.id || pet.name);
+  setText('pet-name', hasPet ? safe(pet.name, `Pet #${pet.id}`) : 'No Active Pet');
+  setText('pet-status-label', hasPet ? 'Equipped companion' : 'No companion equipped');
+  setText('pet-id', safe(pet.id));
+  setText('pet-level', safe(pet.level));
+  setText('pet-exp', safe(pet.exp));
+  setText('pet-skin-id', safe(pet.skinId));
+  setText('pet-skill-id', safe(pet.skillId));
+  setText('pet-is-selected', pet.isSelected === true ? 'Selected' : pet.isSelected === false ? 'Unselected' : '-');
+
+  const hasGuild = Boolean(clan.clanName || clan.guildName);
+  setText('guild-name', hasGuild ? safe(clan.clanName || clan.guildName) : 'No Guild');
+  setText('guild-status-label', hasGuild ? 'Clan member' : 'Not in a guild');
+  setText('guild-id', safe(clan.clanId || clan.guildId));
+  setText('guild-level', safe(clan.clanLevel || clan.guildLevel));
+  setText('guild-members', (clan.memberNum !== undefined && clan.capacity !== undefined) ? `${clan.memberNum} / ${clan.capacity}` : safe(clan.memberNum));
+  setText('guild-owner-id', safe(clan.captainId || clan.ownerId));
+
+  const hasLeader = Boolean(captain.nickname || captain.accountId);
+  setText('leader-name', hasLeader ? safe(captain.nickname, 'Guild Leader') : 'No Leader Info');
+  setText('leader-uid', safe(captain.accountId || captain.uid));
+  setText('leader-level', safe(captain.level));
+  setText('leader-likes', fmt(captain.liked ?? captain.likes));
+  setText('leader-region', safe(captain.region));
+  setText('leader-br', captain.rankingPoints !== undefined ? rankLabel(captain.rankName, captain.rankingPoints, 'pts') : '-');
+  setText('leader-cs', captain.csRankingPoints !== undefined ? rankLabel(captain.csRankName, captain.csRankingPoints, 'Stars') : '-');
+  setText('leader-created', fmtDate(captain.createAt));
+  setText('leader-login', fmtDate(captain.lastLoginAt));
+
+  const val = calcValuation(p, brPts, csStars, fids, weapons, outfits);
+  setText('val-bdt', `${fmt(val.bdt)} BDT`);
+  setText('val-usd', `$${fmt(val.usd)} USD`);
+  setText('val-tier', val.tier);
+  setText('val-age', val.ageText);
+
+  renderChips('weapons-chips', weapons);
+  renderChips('outfits-chips', outfits);
+  renderChips('skills-chips', skills);
+
+  setText('fid-avatar', safe(fids.avatar ?? p.headPic));
+  setText('fid-banner', safe(fids.banner ?? p.bannerId));
+  setText('fid-bpid', safe(fids.bpId));
+  setText('fid-bpbadges', safe(fids.bpBadges ?? p.badgeCnt));
+  setText('fid-pin', safe(fids.pin ?? p.pinId));
+  setText('fid-badge', safe(fids.badge ?? p.badgeId));
+  setText('fid-head', safe(fids.head));
+  setText('fid-mask', safe(fids.mask));
+  setText('fid-facepaint', safe(fids.facePaint ?? fids.facepaint));
+  setText('fid-top', safe(fids.top));
+  setText('fid-bottom', safe(fids.bottom));
+  setText('fid-shoe', safe(fids.shoe));
+  setText('fid-animation', safe(fids.animation));
+  setText('fid-transform', safe(fids.transform));
+
+  const flat = flattenFields(payload);
+  setText('dl-file-name', `${uid}.txt`);
+  setText('dl-count', `${flat.length} fields`);
+
+  if ($('json-pre')) $('json-pre').textContent = JSON.stringify(payload, null, 2);
+  setState('results');
+}
+
+function flattenFields(obj, prefix = '', out = []){
+  if(obj === null || obj === undefined) return out;
+  if(typeof obj !== 'object'){ out.push(`${prefix || 'value'}: ${String(obj)}`); return out; }
+  if(Array.isArray(obj)){
+    if(!obj.length){ out.push(`${prefix}: []`); return out; }
+    obj.forEach((v, i) => flattenFields(v, `${prefix}[${i}]`, out));
+    return out;
+  }
+  const keys = Object.keys(obj);
+  if(!keys.length){ out.push(`${prefix}: {}`); return out; }
+  for(const k of keys) flattenFields(obj[k], prefix ? `${prefix}.${k}` : k, out);
+  return out;
+}
+
+function downloadFields(){
+  if(!rawPayload) return;
+  const uid = safe(rawPayload.data?.basicInfo?.accountId || rawPayload.player?.accountId || rawPayload.accountId || $('uid-input')?.value.trim(), 'player');
+  const lines = flattenFields(rawPayload);
+  const content = [`UID: ${uid}`, `Total Fields: ${lines.length}`, `Generated: ${new Date().toISOString()}`, '='.repeat(48), ...lines].join('\n');
+  const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${uid}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToastId(`Downloaded ${uid}.txt`);
+}
+
+function copyRawJson(){
+  if(!rawPayload) return;
+  copyTextId(JSON.stringify(rawPayload, null, 2), 'Raw JSON');
+}
+
+async function handleSearchId(e){
+  if(e) e.preventDefault();
+  const uidInput = $('uid-input');
+  const uid = uidInput ? uidInput.value.replace(/\D/g, '').trim() : '';
+  if (uidInput) uidInput.value = uid;
+  if(!uid){
+    setState('error', 'UID Required', 'Please enter a valid numeric Free Fire UID.');
+    uidInput?.focus();
+    return;
+  }
+
+  const goBtn = $('btn-search');
+  if (goBtn) goBtn.disabled = true;
+  setState('loading');
+
+  try{
+    const res = await fetch(`${IDINFO_API_URL}?uid=${encodeURIComponent(uid)}`, {headers:{'Accept':'application/json'}});
+    let data = null;
+    try{ data = await res.json(); }catch(_){ throw new Error(`Server returned non-JSON response (HTTP ${res.status}).`); }
+    if(!res.ok || !data || data.success === false || data.error){
+      throw new Error(data?.error || data?.message || `Could not find player with UID ${uid}.`);
     }
-    const pasteBtn = getEl("btn-paste");
-    if (pasteBtn) {
-        pasteBtn.addEventListener("click", async () => {
-            try {
-                const text = await navigator.clipboard.readText();
-                if (text) applyPastedId(text);
-            } catch (err) {
-                showIdToast("Paste failed or permission denied", true);
-            }
-        });
-    }
+    renderPlayer(data);
+  }catch(err){
+    setState('error', 'Lookup Failed', err.message || 'Unable to fetch player data right now.');
+  }finally{
+    if (goBtn) goBtn.disabled = false;
+  }
+}
+
+$('search-form')?.addEventListener('submit', handleSearchId);
+$('btn-paste')?.addEventListener('click', async () => {
+  try{
+    const txt = (await navigator.clipboard.readText()).replace(/\D/g, '').trim();
+    if(txt && $('uid-input')){
+      $('uid-input').value = txt;
+      $('uid-input').focus();
+      showToastId('UID pasted');
+    } else showToastId('No numeric UID in clipboard');
+  }catch(_){
+    showToastId('Allow clipboard access or paste manually');
+  }
 });
-
-window.handleSearchId = () => {
-    const u = getEl("uid-input")?.value.trim();
-    if (u) executeAuditId(u);
-};
-
-async function executeAuditId(uid) {
-    const clean = String(uid).replace(/\D/g, "");
-    if (clean.length < 5) {
-        displayErrorId("Invalid UID", "Please enter a valid numeric Free Fire UID.");
-        return;
-    }
-    hideErrorId();
-    getEl("features")?.classList.add("hidden");
-    getEl("results")?.classList.add("hidden");
-    getEl("loading")?.classList.remove("hidden");
-    const goBtn = getEl("btn-search");
-    if (goBtn) goBtn.disabled = true;
-
-    const ctrl = new AbortController();
-    const to = setTimeout(() => ctrl.abort(), 70000);
-    try {
-        const res = await fetch(`${API_BASE_ID}/api/player?uid=${encodeURIComponent(clean)}`, {
-            headers: { Accept: "application/json" },
-            signal: ctrl.signal
-        });
-        let data = null;
-        try { data = await res.json(); } catch (e) {}
-        if (res.status === 429) throw new Error("High traffic. Please wait 3 seconds and retry.");
-        if (!res.ok || !data || data.success === false) throw new Error((data && data.error) || "Player record not found.");
-        currentPlayerData = data;
-        renderFullProfileId(data);
-    } catch (err) {
-        displayErrorId("Lookup Failed", err.name === "AbortError" ? "The server took too long to respond. Please try again." : (err.message || "Unable to reach server."));
-    } finally {
-        clearTimeout(to);
-        getEl("loading")?.classList.add("hidden");
-        if (goBtn) goBtn.disabled = false;
-    }
-}
-
-function renderFullProfileId(data) {
-    const p = data.player || data;
-    const name = p.name || p.nickname || "Unknown Player";
-    getEl("avatar-letter").textContent = (Array.from(name)[0] || "?").toUpperCase();
-    getEl("level-badge").textContent = "LV. " + (hasVal(p.level) ? p.level : 0);
-    getEl("player-name").textContent = name;
-    getEl("player-uid").textContent = p.uid || "N/A";
-    getEl("region-flag").textContent = p.region_flag || "🌐";
-    getEl("region-name").textContent = String(p.region_name || p.region || "GLOBAL").toUpperCase();
-
-    const prime = getEl("prime-pill");
-    if (p.prime_level > 0) {
-        prime.classList.remove("hidden");
-        prime.textContent = "Prime Lv. " + p.prime_level;
-    } else {
-        prime.classList.add("hidden");
-    }
-    getEl("vbadge-pill").classList.toggle("hidden", !(p.celebrity_status || p.is_celebrity));
-
-    getEl("player-likes").textContent = hasVal(p.likes) ? formatNum(p.likes) : "0";
-    getEl("player-exp").textContent = hasVal(p.exp) ? formatNum(p.exp) : "0";
-    getEl("player-signature").textContent = p.signature || p.bio || "No signature set";
-
-    const val = p.valuation || p.estimated_valuation || {};
-    const bdt = hasVal(val.bdt) ? String(val.bdt) : "0", usd = hasVal(val.usd) ? String(val.usd) : "0.00";
-    getEl("val-bdt").textContent = /BDT/i.test(bdt) ? bdt : bdt + " BDT";
-    getEl("val-usd").textContent = /USD/i.test(usd) ? usd : (usd.startsWith("$") ? usd : "$" + usd) + " USD";
-    getEl("val-tier").textContent = val.rarity_tier || val.tier || "Standard";
-    getEl("val-age").textContent = `${p.days_old || 0} Days (${p.years_old || 0} Yrs)`;
-
-    const br = p.battle_royale || {};
-    getEl("br-tier-name").textContent = br.tier || p.br_rank || "Unranked";
-    getEl("br-points").textContent = hasVal(br.points) ? formatNum(br.points) + " pts" : "0 pts";
-    getEl("br-current-rank").textContent = br.current_rank || br.tier || "-";
-    getEl("br-max-rank").textContent = br.max_rank || "-";
-    getEl("br-show-status").textContent = br.show_rank ? "Public" : "Private";
-
-    const cs = p.clash_squad || {};
-    getEl("cs-tier-name").textContent = cs.tier || p.cs_rank || "Unranked";
-    getEl("cs-points").textContent = hasVal(cs.points) ? formatNum(cs.points) + " Stars" : "0 Stars";
-    getEl("cs-current-rank").textContent = cs.current_rank || cs.tier || "-";
-    getEl("cs-max-rank").textContent = cs.max_rank || "-";
-    getEl("cs-peak-points").textContent = hasVal(cs.peak_points) ? formatNum(cs.peak_points) + " pts" : "-";
-    getEl("cs-show-status").textContent = cs.show_rank ? "Public" : "Private";
-
-    getEl("meta-season-id").textContent = hasVal(p.season_id) ? "Season #" + p.season_id : "-";
-    getEl("meta-account-type").textContent = hasVal(p.account_type) ? "Type " + p.account_type : "Standard";
-    const cr = p.credit_score || p.honor_score;
-    getEl("meta-credit-score").textContent = cr ? cr + " / 100" : "100 / 100";
-    getEl("meta-release-version").textContent = p.release_version || p.most_recent_ob || "Latest";
-    getEl("meta-gender").textContent = p.gender === 1 ? "Male" : p.gender === 2 ? "Female" : (p.gender || "Not specified");
-    getEl("meta-language").textContent = p.language || "English";
-    getEl("meta-mode-prefer").textContent = p.mode_prefer || "All modes";
-    getEl("meta-time-active").textContent = p.time_active || "Flexible";
-
-    const pet = p.pet || {};
-    if (pet.id || pet.name) {
-        getEl("pet-name").textContent = pet.name || "Unnamed Pet";
-        getEl("pet-id").textContent = pet.id || "-";
-        getEl("pet-level").textContent = hasVal(pet.level) ? "Lv. " + pet.level : "-";
-        getEl("pet-exp").textContent = hasVal(pet.exp) ? formatNum(pet.exp) : "-";
-        getEl("pet-skin-id").textContent = pet.skin_id || "-";
-        getEl("pet-skill-id").textContent = pet.skill_id || "-";
-        getEl("pet-is-selected").textContent = pet.is_selected ? "Active" : "Inactive";
-        getEl("pet-status-label").textContent = "Active companion";
-    } else {
-        getEl("pet-name").textContent = "No Active Pet";
-        ["pet-id", "pet-level", "pet-exp", "pet-skin-id", "pet-skill-id"].forEach(i => getEl(i).textContent = "-");
-        getEl("pet-is-selected").textContent = "None";
-        getEl("pet-status-label").textContent = "None equipped";
-    }
-
-    const g = p.guild || {};
-    if (g.name || g.id) {
-        getEl("guild-name").textContent = g.name || "Unnamed Guild";
-        getEl("guild-id").textContent = g.id || "-";
-        getEl("guild-level").textContent = hasVal(g.level) ? "Level " + g.level : "-";
-        getEl("guild-members").textContent = hasVal(g.member_count) && hasVal(g.capacity) ? `${g.member_count} / ${g.capacity}` : "-";
-        getEl("guild-owner-id").textContent = g.owner_id || g.leader_uid || "-";
-        getEl("guild-status-label").textContent = "Official member";
-        getEl("leader-name").textContent = g.leader_name || "No leader info";
-        getEl("leader-uid").textContent = g.leader_uid || "-";
-        getEl("leader-level").textContent = hasVal(g.leader_level) ? "Lv. " + g.leader_level : "-";
-        getEl("leader-likes").textContent = hasVal(g.leader_likes) ? formatNum(g.leader_likes) : "-";
-        getEl("leader-region").textContent = g.leader_region || "-";
-        getEl("leader-br").textContent = g.leader_br_points ? g.leader_br_points + " pts" : (g.leader_br_rank || "-");
-        getEl("leader-cs").textContent = g.leader_cs_points ? g.leader_cs_points + " pts" : (g.leader_cs_rank || "-");
-        getEl("leader-created").textContent = g.leader_created_at || "-";
-        getEl("leader-login").textContent = g.leader_last_login || "-";
-    } else {
-        getEl("guild-name").textContent = "No Guild (Solo)";
-        getEl("guild-status-label").textContent = "Unaffiliated";
-        ["guild-id", "guild-level", "guild-members", "guild-owner-id", "leader-uid", "leader-level", "leader-likes", "leader-region", "leader-br", "leader-cs", "leader-created", "leader-login"].forEach(i => getEl(i).textContent = "-");
-        getEl("leader-name").textContent = "No leader info";
-    }
-
-    const eq = p.equipment || {};
-    renderChipsId("weapons-chips", eq.weapons, "Weapon");
-    renderChipsId("outfits-chips", eq.outfits, "Outfit");
-    renderChipsId("skills-chips", eq.skills, "Skill");
-    const fm = { avatar: "avatar_id", banner: "banner_id", bpid: "bp_id", bpbadges: "bp_badges", pin: "pin_id", badge: "badge_id", head: "head_id", mask: "mask_id", facepaint: "face_paint_id", top: "top_id", bottom: "bottom_id", shoe: "shoe_id", animation: "animation_id", transform: "transform_animation_id" };
-    Object.keys(fm).forEach(k => { const el = getEl("fid-" + k); if (el) el.textContent = eq[fm[k]] || "-"; });
-
-    renderFieldsId(p.all_fields || p.full_properties || {});
-    getEl("json-pre").textContent = JSON.stringify(data, null, 2);
-
-    getEl("results")?.classList.remove("hidden");
-    getEl("results")?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function renderChipsId(id, list, prefix) {
-    const box = getEl(id);
-    if (!box) return;
-    box.innerHTML = "";
-    if (Array.isArray(list) && list.length) {
-        list.forEach(x => {
-            const s = document.createElement("span");
-            s.className = "gchip";
-            s.textContent = `${prefix} #${x}`;
-            box.appendChild(s);
-        });
-    } else {
-        const s = document.createElement("span");
-        s.className = "empty";
-        s.textContent = "Nothing recorded";
-        box.appendChild(s);
-    }
-}
-
-let allFieldsData = {};
-function renderFieldsId(obj) {
-    allFieldsData = obj || {};
-    const n = Object.keys(allFieldsData).length;
-    getEl("dl-count").textContent = n;
-    getEl("dl-file-name").textContent = (getEl("player-uid")?.textContent || "uid") + ".txt";
-}
-
-window.downloadFields = () => {
-    const uid = getEl("player-uid")?.textContent || "uid";
-    const keys = Object.keys(allFieldsData).sort();
-    const lines = [`Free Fire Player UID: ${uid}`, `Player: ${getEl("player-name")?.textContent}`, `Total fields: ${keys.length}`, "=".repeat(40)];
-    keys.forEach(k => { const v = allFieldsData[k]; lines.push(`${k}: ${(v !== null && typeof v === 'object') ? JSON.stringify(v) : String(v)}`); });
-    const text = lines.join("\n");
-    const fname = `${uid}.txt`;
-    try {
-        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = fname;
-        a.style.display = "none";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        showIdToast("Download started!");
-    } catch (e) {
-        copyToClipboardId(text, "Fields copied!");
-    }
-};
-
-window.copyRawJson = () => {
-    const raw = getEl("json-pre")?.textContent;
-    if (raw) copyToClipboardId(raw, "JSON copied!");
-};
-
-window.copyUid = () => {
-    const u = getEl("player-uid")?.textContent;
-    if (u && u !== "0" && u !== "N/A") copyToClipboardId(u, "UID copied!");
-};
-
-window.copyBio = () => {
-    const bio = getEl("player-signature")?.textContent;
-    if (bio) copyToClipboardId(bio, "Bio copied!");
-};
-
-function displayErrorId(title, msg) {
-    getEl("error-title").textContent = title;
-    getEl("error-message").textContent = msg;
-    getEl("error")?.classList.remove("hidden");
-    getEl("error")?.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function hideErrorId() {
-    getEl("error")?.classList.add("hidden");
-}
 </script>
 </body>
 </html>
